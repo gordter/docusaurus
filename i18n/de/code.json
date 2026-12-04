@@ -1,15 +1,15 @@
 {
   "homepage.meta.title": {
-    "message": "Gordens DSO-Lernjournal / Blog"
+    "message": "Gordens DSO-Lerntagebuch / Blog"
   },
   "homepage.meta.description": {
-    "message": "Ein Lernjournal über meinen Weg zum DevSecOps Engineer."
+    "message": "Ein Lerntagebuch über meinen Weg zum DevSecOps Engineer."
   },
   "homepage.hero.owner": {
     "message": "Gordens"
   },
   "homepage.hero.title": {
-    "message": "DSO-Lernjournal / Blog"
+    "message": "DSO-Lerntagebuch / Blog"
   },
   "homepage.hero.tagline": {
     "message": "Mit Leidenschaft für sichere, effiziente und zuverlässige Systeme."
@@ -18,10 +18,10 @@
     "message": "Zu meinen Projekten"
   },
   "course.heading": {
-    "message": "Weg zu DevSecOps"
+    "message": "Roadmap"
   },
   "course.subheading": {
-    "message": "Mein 5-monatiger Kursplan: was erledigt ist, woran ich gerade arbeite und was als Nächstes kommt."
+    "message": "Was erledigt ist, woran ich gerade arbeite und was als Nächstes kommt."
   },
   "course.progress": {
     "message": "Fortschritt"
@@ -87,7 +87,7 @@
     "message": "Passwort-Cracking"
   },
   "course.m11.title": {
-    "message": "Dein Portfolio"
+    "message": "Portfolio"
   },
   "course.m12.title": {
     "message": "Medienrecht"
@@ -144,6 +144,6 @@
     "message": "Sicherheit in der Pipeline"
   },
   "notes.security.description": {
-    "message": "Das „Sec“ in DevSecOps: Secrets-Management, Abhängigkeits- und Image-Scans sowie statische Codeanalyse in der CI."
+    "message": "Das „Sec“ in DevSecOps: Security Management, Abhängigkeits- und Image-Scans sowie statische Codeanalyse in der CI."
   }
 }
