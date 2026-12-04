@@ -16,6 +16,7 @@ This repository hosts a developer blog built with Docusaurus. It includes tools 
   - [Repository Structure](#repository-structure)
   - [Deployment](#deployment)
     - [Deploy to Github Pages](#deploy-to-github-pages)
+    - [Automation](#automation)
     - [Deploying using NGINX](#deploying-using-nginx)
 
 ## Quickstart
@@ -91,6 +92,10 @@ $ GIT_USER=<Your GitHub username> npm run deploy
 ```
 
 If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+
+### Automation
+
+The website is automatically deployed to GitHub Pages using a preconfigured GitHub Actions workflow. Whenever a commit is pushed to the `gh-pages` branch, the workflow automatically builds and deploys the updated website.
 
 ### Deploying using NGINX
 
