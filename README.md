@@ -91,11 +91,11 @@ To deploy without using SSH, run:
 $ GIT_USER=<Your GitHub username> npm run deploy
 ```
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `main` branch.
+If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
 
 ### Automation
 
-The website is automatically deployed to GitHub Pages using a preconfigured GitHub Actions workflow. Whenever a commit is pushed to the `main` branch, the workflow automatically builds and deploys the updated website.
+The website is automatically deployed to GitHub Pages using a preconfigured GitHub Actions workflow. Whenever a commit is pushed to the `gh-pages` branch, the workflow automatically builds and deploys the updated website.
 
 ### Deploying using NGINX
 
