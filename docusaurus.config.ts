@@ -8,6 +8,25 @@ dotenvconfig();
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
 const gitRepoUrl = process.env.GIT_REPOSITORY_URL;
 
+// Code block themes: keep the github / dracula token colors,
+// but use backgrounds that match the cyber look of the site.
+const cyberLightCodeTheme = {
+  ...prismThemes.github,
+  plain: {
+    ...prismThemes.github.plain,
+    backgroundColor: '#eef4f7',
+  },
+};
+
+const cyberDarkCodeTheme = {
+  ...prismThemes.dracula,
+  plain: {
+    ...prismThemes.dracula.plain,
+    color: '#d6e2ee',
+    backgroundColor: '#0b111b',
+  },
+};
+
 const config: Config = {
   title: 'Gorden\'s DSO Learning Journal / Blog',
   tagline: 'Passionate about building secure, efficient, and reliable systems.',
@@ -28,9 +47,16 @@ const config: Config = {
     },
   },
 
+  // German translation lives in i18n/de/
+  // Dev server per locale:  npm start -- --locale de
+  // `npm run build` builds every locale (German under /de/)
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'de'],
+    localeConfigs: {
+      en: {label: 'English', htmlLang: 'en-US'},
+      de: {label: 'Deutsch', htmlLang: 'de-DE'},
+    },
   },
 
   presets: [
@@ -67,7 +93,8 @@ const config: Config = {
       title: 'Home',
       logo: {
         alt: 'DSO Logo',
-        src: 'img/logo.svg',
+        src: 'img/logo.svg',          // shown in light mode
+        srcDark: 'img/logo-dark.svg', // shown in dark mode
       },
       items: [
         {
@@ -75,6 +102,10 @@ const config: Config = {
           sidebarId: 'tutorialSidebar',
           position: 'left',
           label: 'Docs',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
         },
         {
           href: gitRepoUrl,
@@ -116,8 +147,8 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} Gorden · All rights reserved.<br /><span>(extended from the developer-akademie-starter)</span>`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: cyberLightCodeTheme,
+      darkTheme: cyberDarkCodeTheme,
       additionalLanguages: ['powershell', 'hcl'],
       magicComments: [
         {
@@ -139,7 +170,7 @@ if (blogEnabled) {
   (config.themeConfig?.navbar as any).items.push({to: '/blog', label: 'Blog', position: 'left'});
   (
     config.themeConfig?.footer as any
-  ).links[1].items.push({
+  ).links[0].items.push({
     to: '/blog',
     label: 'Blog',
   });

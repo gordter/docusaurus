@@ -1,3 +1,7 @@
+---
+sidebar_class_name: sidebar-icon sidebar-icon--dino
+---
+
 # Docusaurus Blog
 
 <!--INSERT YOUR BRIEF DESCRIPTION HERE -->

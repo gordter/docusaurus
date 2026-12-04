@@ -1,11 +1,315 @@
+/* ---------- Feature section ---------- */
 .features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
+  padding: 5rem 0 6rem;
   width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.sectionHead h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  margin-bottom: 0.5rem;
+}
+
+.sectionHead p {
+  color: var(--ifm-color-content-secondary);
+  margin: 0;
+}
+
+.sectionHeadSecond {
+  margin-top: 5rem;
+}
+
+.footnote {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  color: var(--ifm-color-content-secondary);
+  text-align: right;
+  margin: 0;
+}
+
+/* ---------- Progress bar ---------- */
+.progress {
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+}
+
+.progressLabel {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--ifm-color-content-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.progressTrack {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 212, 213, 0.12);
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #00d4d5, #7b5cff);
+  box-shadow: 0 0 12px rgba(0, 212, 213, 0.6);
+}
+
+/* ---------- Schedule cards (compact) ---------- */
+.featureCard.scheduleCard {
+  padding: 1.1rem 1.2rem;
+}
+
+.scheduleCard .cardHead {
+  margin-bottom: 0.9rem;
+}
+
+.featureCard.scheduleCard h3 {
+  font-size: 1rem;
+  margin: 0.2rem 0 0.75rem;
+  flex-grow: 1;
+}
+
+.duration {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+.optionalTag {
+  color: #9b85ff;
+}
+
+.featureSvg.featureSvgSmall {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+}
+
+/*.eyebrow {
+  display: block;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.5rem;
+}*/
+
+.col {
+  padding: 0 calc(var(--ifm-spacing-horizontal) * 0.75);
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Card ---------- */
+.featureCard {
+  --card-bg: rgba(255, 255, 255, 0.85);
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 12px;
+  color: inherit;
+  background:
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+    linear-gradient(135deg, rgba(0, 174, 176, 0.55), rgba(123, 92, 255, 0.2) 50%, rgba(0, 174, 176, 0.1)) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+[data-theme='dark'] .featureCard {
+  --card-bg: rgba(12, 20, 33, 0.9);
+}
+
+.featureLink:hover {
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-4px);
+  box-shadow: 0px 0px 24px 2px rgba(0, 212, 213, 0.5);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
 }
 
 .featureSvg {
-  height: 200px;
-  width: 200px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  box-sizing: content-box;
+  border-radius: 10px;
+  color: var(--ifm-color-primary);
+  background: rgba(0, 212, 213, 0.1);
+  border: 1px solid rgba(0, 212, 213, 0.25);
+}
+
+img.featureSvg {
+  object-fit: contain;
+}
+
+/* keep coloured logos on a light tint instead of the solid teal tile */
+.activeCard img.featureSvg {
+  background: rgba(0, 212, 213, 0.12);
+}
+
+.module {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+.featureCard h3 {
+  font-size: 1.15rem;
+  margin: 0.25rem 0 0.6rem;
+}
+
+.featureCard p {
+  font-size: 0.92rem;
+  color: var(--ifm-color-content-secondary);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.more {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Status badge ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.38rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status::before {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* done: green check, card itself fades back */
+.statusDone {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.statusDone::before {
+  content: '✓';
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin: -0.2rem 0;
+}
+
+/* in progress: solid teal, no glow */
+.statusProgress {
+  color: #021414;
+  background: #00d4d5;
+}
+
+.statusProgress::before {
+  content: '●';
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+/* planned: quiet grey outline */
+.statusPlanned {
+  color: var(--ifm-color-content-secondary);
+  background: transparent;
+  border-color: var(--ifm-color-emphasis-300);
+  font-weight: 500;
+}
+
+.statusPlanned::before {
+  content: '○';
+}
+
+/* ---------- Card states (schedule) ---------- */
+
+/* done: normal card, the green check shows it is finished */
+
+/* in progress: the card that stands out */
+.featureCard.activeCard {
+  border: 2px solid #00d4d5;
+}
+
+.activeCard h3 {
+  color: var(--ifm-color-primary);
+}
+
+.activeCard .featureSvg {
+  color: #021414;
+  background: #00d4d5;
+  border-color: #00d4d5;
+}
+
+/* planned: greyed out until it starts */
+.featureCard.cardPlanned {
+  background: transparent;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  backdrop-filter: none;
+}
+
+.cardPlanned .featureSvg,
+.cardPlanned .module,
+.cardPlanned h3,
+.cardPlanned .duration,
+.cardPlanned .status {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* optional module: dashed outline (after the state rules so it wins) */
+.featureCard.optionalCard {
+  border-style: dashed;
+  border-color: rgba(123, 92, 255, 0.55);
+}
+
+@keyframes pulse {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusProgress::before { animation: none; }
+  .featureCard { transition: none; }
+}
+
+/* ---------- Responsive schedule grid: 4 → 2 → 1 per row ---------- */
+@media screen and (max-width: 996px) {
+  :global(.col).scheduleCol {
+    --ifm-col-width: 50%;
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  :global(.col).scheduleCol {
+    --ifm-col-width: 100%;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
 }

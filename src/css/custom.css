@@ -1,9 +1,13 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. The Infima framework is used by Docusaurus.
+ * Global styles – "cyber-security" look & feel.
+ * The Infima framework is used by Docusaurus; we mostly override its variables.
  */
 
-/* Light mode */
+/* ---------- Fonts ---------- */
+/* Must stay at the very top of the file */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* ---------- Light mode ---------- */
 :root {
   --ifm-color-primary: #00aeb0;
   --ifm-color-primary-dark: #00999b;
@@ -13,11 +17,31 @@
   --ifm-color-primary-lighter: #00d4d5;
   --ifm-color-primary-lightest: #33dddd;
 
-  --ifm-code-font-size: 95%;
+  /* Own design tokens */
+  --cyber-accent: #00d4d5;
+  --cyber-accent-2: #7b5cff;
+  --cyber-bg: #f4f7fa;
+  --cyber-surface: #ffffff;
+  --cyber-border: rgba(0, 174, 176, 0.25);
+  --cyber-grid-line: rgba(0, 120, 130, 0.06);
+  --cyber-glow: 0 0 0 transparent;
+
+  /* Typography */
+  --ifm-font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: 'Space Grotesk', var(--ifm-font-family-base);
+  --ifm-font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ifm-heading-font-weight: 600;
+  --ifm-line-height-base: 1.7;
+
+  --ifm-background-color: var(--cyber-bg);
+  --ifm-background-surface-color: var(--cyber-surface);
+  --ifm-global-radius: 6px;
+
+  --ifm-code-font-size: 92%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 212, 213, 0.12);
 }
 
-/* Dark mode */
+/* ---------- Dark mode ---------- */
 [data-theme='dark'] {
   --ifm-color-primary: #00d4d5;
   --ifm-color-primary-dark: #00c3c5;
@@ -27,5 +51,433 @@
   --ifm-color-primary-lighter: #66e5e6;
   --ifm-color-primary-lightest: #99eeee;
 
+  --cyber-bg: #070b12;
+  --cyber-surface: #0d1420;
+  --cyber-border: rgba(0, 212, 213, 0.18);
+  --cyber-grid-line: rgba(0, 212, 213, 0.045);
+  --cyber-glow: 0 0 24px rgba(0, 212, 213, 0.25);
+
+  --ifm-background-color: var(--cyber-bg);
+  --ifm-background-surface-color: var(--cyber-surface);
+  --ifm-color-content: #c9d4e0;
+  --ifm-color-content-secondary: #8a99ab;
+  --ifm-toc-border-color: var(--cyber-border);
+  --ifm-hr-border-color: var(--cyber-border);
+  --ifm-code-background: rgba(0, 212, 213, 0.08);
+
   --docusaurus-highlighted-code-line-bg: rgba(0, 212, 213, 0.2);
+}
+
+/* ---------- Page background: grid pattern + soft glows ---------- */
+html {
+  background-color: var(--cyber-bg);
+}
+
+body {
+  background: transparent;
+  min-height: 100vh;
+}
+
+/* grid pattern + glows: a fixed layer behind everything, always fills the window */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 85% 0%, rgba(123, 92, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 0% 30%, rgba(0, 212, 213, 0.08), transparent 70%),
+    linear-gradient(var(--cyber-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cyber-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Text selection */
+::selection {
+  background: rgba(0, 212, 213, 0.3);
+}
+
+/* ---------- Navbar: translucent "glass" ---------- */
+.navbar {
+  background-color: color-mix(in srgb, var(--cyber-bg) 75%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cyber-border);
+  box-shadow: none;
+}
+
+.navbar__title {
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 700;
+}
+
+.navbar__brand b,
+.navbar__link {
+  position: relative;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9rem;
+}
+
+.navbar__brand b::after,
+.navbar__link:not([role=button])::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--cyber-accent), var(--cyber-accent-2));
+  transform: translateX(-50%);
+  transition: width .3s ease;
+}
+
+.navbar__brand:hover b::after,
+.navbar__link:not([role=button]):hover::after {
+  width: 80%;
+}
+
+.navbar__logo {
+  margin-right: 1rem;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.03em;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(0, 212, 213, 0.4);
+}
+
+/* ---------- Code blocks ---------- */
+/* Block background comes from the prism themes in docusaurus.config.ts */
+.theme-code-block {
+  border: 1px solid var(--cyber-border);
+  box-shadow: var(--cyber-glow);
+}
+
+/* Title bar of ```lang title="..." blocks */
+[data-theme='dark'] div[class*='codeBlockTitle'] {
+  background: #0f1828;
+  border-bottom: 1px solid var(--cyber-border);
+}
+
+/* Inline `code` */
+code {
+  border: 1px solid var(--cyber-border);
+}
+
+[data-theme='dark'] code {
+  background-color: rgba(0, 212, 213, 0.08);
+}
+
+/* Magic comment "This will error" (configured in docusaurus.config.ts) */
+.code-block-error-line {
+  background-color: rgba(255, 70, 90, 0.16);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid #ff465a;
+}
+
+/* ---------- Tables ---------- */
+:root {
+  --ifm-table-background: transparent;
+  --ifm-table-head-background: rgba(0, 174, 176, 0.1);
+  --ifm-table-stripe-background: rgba(0, 174, 176, 0.04);
+  --ifm-table-border-color: rgba(0, 174, 176, 0.2);
+  --ifm-table-head-font-weight: 600;
+}
+
+[data-theme='dark'] {
+  --ifm-table-background: #0b111b;
+  --ifm-table-head-background: #0f1a29;
+  --ifm-table-stripe-background: rgba(0, 212, 213, 0.03);
+  --ifm-table-border-color: rgba(0, 212, 213, 0.14);
+}
+
+table {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--ifm-table-border-color);
+}
+
+table thead tr {
+  border-bottom: 1px solid var(--ifm-color-primary-darkest);
+}
+
+table th {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Blog / docs cards ---------- */
+article.margin-bottom--xl,
+.card {
+  background: var(--cyber-surface);
+  border: 1px solid var(--cyber-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+/* ---------- Footer ---------- */
+/* Footer: link columns on top (side by side, left-aligned), copyright below */
+.footer {
+  --ifm-footer-padding-vertical: 1.5rem;
+  position: relative;
+  font-size: 0.8rem;
+  background:
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgba(0, 212, 213, 0.06), transparent 70%),
+    linear-gradient(180deg, #04070b 0%, #010204 100%);
+}
+
+/* divider 1: gradient line on top of the footer */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--cyber-accent-2) 25%,
+    var(--cyber-accent) 50%,
+    var(--cyber-accent-2) 75%,
+    transparent 100%
+  );
+}
+
+/* divider 2: line between links and copyright */
+.footer .footer__bottom {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 212, 213, 0.18);
+  text-align: left;
+}
+
+.footer .footer__links {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 4rem;
+  margin: 0 0 1.25rem;
+}
+
+/* Infima gives every .col width:100% – reset it so the columns sit side by side */
+.footer .footer__links .footer__col {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__title {
+  margin-bottom: 0.35rem;
+}
+
+.footer__link-item {
+  line-height: 1.8;
+}
+
+/* copyright: own row, separated by a line */
+.footer .footer__bottom {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 212, 213, 0.18);
+  text-align: left;
+}
+
+.footer__copyright {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.65rem;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.footer__copyright br {
+  display: none;
+}
+
+.footer__copyright span {
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Sidebar navigation
+   ========================================================================== */
+
+/* Accordion arrows: thin teal chevron (Infima rotates it: right = closed, down = open) */
+:root {
+  --ifm-menu-link-sublist-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8 14l4-4 4 4%22 fill=%22none%22 stroke=%22%2300d4d5%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+  --ifm-menu-link-sublist-icon-filter: none;
+}
+
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  background-size: 1.6rem 1.6rem;
+  transition: transform 0.2s ease;
+}
+
+.menu__caret {
+  border-radius: 6px;
+}
+
+.menu__caret:hover {
+  background: rgba(0, 212, 213, 0.1);
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.92rem;
+}
+
+/* active page: teal text + glowing bar on the left */
+.menu__link--active:not(.menu__link--sublist) {
+  background: linear-gradient(90deg, rgba(0, 212, 213, 0.16), transparent);
+  box-shadow: inset 2px 0 0 var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Category icons: set via `className: sidebar-icon sidebar-icon--<name>`
+   in a _category_.yaml (or `sidebar_class_name` in a doc's front matter) */
+.sidebar-icon > .menu__list-item-collapsible > .menu__link::before,
+.sidebar-icon > .menu__link::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-right: 0.6rem;
+  align-self: center;
+  background-color: currentColor;
+  -webkit-mask: var(--sidebar-icon) center / contain no-repeat;
+  mask: var(--sidebar-icon) center / contain no-repeat;
+  opacity: 0.85;
+}
+
+.sidebar-icon--book {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 9c6-2 12-2 18 2v30c-6-4-12-4-18-2z%22/%3E%3Cpath d=%22M42 9c-6-2-12-2-18 2v30c6-4 12-4 18-2z%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--folder {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12a3 3 0 0 1 3-3h10l4 5h18a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--compass {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2218%22/%3E%3Cpath d=%22M31 17l-4 10-10 4 4-10z%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--puzzle {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 14h10a4 4 0 1 1 8 0h10v10a4 4 0 1 0 0 8v10H26a4 4 0 1 0-8 0H8V32a4 4 0 1 1 0-8z%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--git {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2214%22 cy=%2210%22 r=%224%22/%3E%3Ccircle cx=%2214%22 cy=%2238%22 r=%224%22/%3E%3Ccircle cx=%2234%22 cy=%2218%22 r=%224%22/%3E%3Cpath d=%22M14 14v20%22/%3E%3Cpath d=%22M34 22c0 8-10 8-18 13%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--container {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 5l16 8v18l-16 8-16-8V13z%22/%3E%3Cpath d=%22M8 13l16 8 16-8%22/%3E%3Cpath d=%22M24 21v18%22/%3E%3Cpath d=%22M16 9l16 8%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--linux {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 5c-5 0-8 4-8 9v4c-4 4-7 10-7 15 0 6 6 10 15 10s15-4 15-10c0-5-3-11-7-15v-4c0-5-3-9-8-9z%22/%3E%3Cpath d=%22M18 22c-2 3-3 7-3 11 0 4 4 6 9 6s9-2 9-6c0-4-1-8-3-11%22/%3E%3Ccircle cx=%2221%22 cy=%2212%22 r=%221%22 fill=%22%23000%22/%3E%3Ccircle cx=%2227%22 cy=%2212%22 r=%221%22 fill=%22%23000%22/%3E%3Cpath d=%22M22 16l2 2 2-2%22/%3E%3Cpath d=%22M17 43h-4M31 43h4%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--devops {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 24c-4-5-7-8-11-8a8 8 0 0 0 0 16c4 0 7-3 11-8s7-8 11-8a8 8 0 0 1 0 16c-4 0-7-3-11-8z%22/%3E%3Cpath d=%22M33 12l3 4-4 2%22/%3E%3C/svg%3E");
+}
+
+/* Doc page icons: `sidebar_class_name: sidebar-icon sidebar-icon--<name>` in front matter */
+.sidebar-icon--pen {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M32 6l10 10L18 40H8V30z%22/%3E%3Cpath d=%22M26 12l10 10%22/%3E%3Cpath d=%22M8 44h32%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--cloud {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14 36h21a8 8 0 0 0 1-16 11 11 0 0 0-21-2 9 9 0 0 0-1 18z%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--rocket {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 6c7 4 10 11 10 19l-4 7H18l-4-7c0-8 3-15 10-19z%22/%3E%3Ccircle cx=%2224%22 cy=%2220%22 r=%223.5%22/%3E%3Cpath d=%22M18 32l-5 5M30 32l5 5M24 34v8%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--server {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%228%22 y=%228%22 width=%2232%22 height=%2212%22 rx=%222%22/%3E%3Crect x=%228%22 y=%2228%22 width=%2232%22 height=%2212%22 rx=%222%22/%3E%3Cpath d=%22M14 14h.01M14 34h.01%22/%3E%3Cpath d=%22M22 14h12M22 34h12%22/%3E%3Cpath d=%22M24 20v8%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--clone {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%2217%22 y=%2217%22 width=%2225%22 height=%2225%22 rx=%224%22/%3E%3Cpath d=%22M31 17v-7a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v17a4 4 0 0 0 4 4h7%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--cycle {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M40 21A16.5 16.5 0 0 0 10 15%22/%3E%3Cpath d=%22M9 7v8h8%22/%3E%3Cpath d=%22M8 27a16.5 16.5 0 0 0 30 6%22/%3E%3Cpath d=%22M39 41v-8h-8%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--layers {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 6L4 16l20 10 20-10z%22/%3E%3Cpath d=%22M4 24l20 10 20-10%22/%3E%3Cpath d=%22M4 32l20 10 20-10%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--gear {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%226%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2213%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2217%22 stroke-width=%226%22 stroke-linecap=%22butt%22 stroke-dasharray=%226.35 7%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--dino {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 30c3 1 6 0 9-3 3-4 7-6 12-6 5 0 8 2 9 5%22/%3E%3Cpath d=%22M35 26c1-6 1-12 4-16 1-2 4-3 6-2l-1 3h-3c-1 3-1 9-2 16%22/%3E%3Cpath d=%22M14 27c-1 6 4 9 11 9h9c3 0 5-3 5-7%22/%3E%3Cpath d=%22M17 35v7M23 36v6M31 36v6M37 32v10%22/%3E%3Cpath d=%22M42 8.5h.01%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--page-plus {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M28 5H12a4 4 0 0 0-4 4v30a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V17z%22/%3E%3Cpath d=%22M28 5v12h12%22/%3E%3Cpath d=%22M24 24v12M18 30h12%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--document {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M28 5H12a4 4 0 0 0-4 4v30a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4V17z%22/%3E%3Cpath d=%22M28 5v12h12%22/%3E%3Cpath d=%22M16 25h16M16 32h16M16 18h6%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--rss {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 22a17 17 0 0 1 17 17%22/%3E%3Cpath d=%22M9 10a29 29 0 0 1 29 29%22/%3E%3Ccircle cx=%2211%22 cy=%2237%22 r=%222.5%22 fill=%22%23000%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--hash {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 6l-4 36M34 6l-4 36M8 17h34M6 31h34%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--cloud-up {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15 38H13a9 9 0 0 1-1-18 12 12 0 0 1 23-2 9 9 0 0 1 1 20h-3%22/%3E%3Cpath d=%22M24 26v16M18 31l6-6 6 6%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--trophy {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15 6h18v12a9 9 0 0 1-18 0z%22/%3E%3Cpath d=%22M15 10H8v3a7 7 0 0 0 7 7M33 10h7v3a7 7 0 0 1-7 7%22/%3E%3Cpath d=%22M24 27v8M17 42h14M19 35h10v7H19z%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--link {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21 27a8 8 0 0 0 12 1l6-6a8 8 0 0 0-11-11l-3 3%22/%3E%3Cpath d=%22M27 21a8 8 0 0 0-12-1l-6 6a8 8 0 0 0 11 11l3-3%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--tag {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 8v14l20 20 16-16L22 6H8a2 2 0 0 0-2 2z%22/%3E%3Ccircle cx=%2215%22 cy=%2215%22 r=%222.5%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--globe {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2218%22/%3E%3Cpath d=%22M6 24h36%22/%3E%3Cpath d=%22M24 6c5 5 7 11 7 18s-2 13-7 18c-5-5-7-11-7-18s2-13 7-18z%22/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Color mode toggle: show the mode you switch TO
+   (sun while dark mode is active, moon while light mode is active)
+   ========================================================================== */
+[data-theme-choice='dark'] [class*='lightToggleIcon'],
+[data-theme-choice='light'] [class*='darkToggleIcon'] {
+  display: initial !important;
+}
+
+[data-theme-choice='dark'] [class*='darkToggleIcon'],
+[data-theme-choice='light'] [class*='lightToggleIcon'] {
+  display: none !important;
 }

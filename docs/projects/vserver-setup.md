@@ -1,3 +1,7 @@
+---
+sidebar_class_name: sidebar-icon sidebar-icon--server
+---
+
 # V-Server Setup
 
 <!--INSERT YOUR BRIEF DESCRIPTION HERE -->

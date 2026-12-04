@@ -1,0 +1,26 @@
+{
+  "link.title.Docs": {
+    "message": "Doku"
+  },
+  "link.title.More": {
+    "message": "Mehr"
+  },
+  "link.item.label.Tutorial": {
+    "message": "Tutorial"
+  },
+  "link.item.label.Projects": {
+    "message": "Projekte"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub"
+  },
+  "link.item.label.Template": {
+    "message": "Vorlage"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Gorden · Alle Rechte vorbehalten.<br /><span>(erweitert aus dem Developer-Akademie-Starter)</span>"
+  }
+}
