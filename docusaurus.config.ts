@@ -138,7 +138,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Gorden. Built with Docusaurus and 💚.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Gorden. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
