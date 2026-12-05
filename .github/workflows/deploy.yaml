@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   # Deploy every push to main (e.g. a merged pull request)
   push:
-    branches: [main, feature/setup-blog] # TEMP: remove feature/setup-blog after testing
+    branches: [main]
   # Build-only check on pull requests into main, nothing is published
   pull_request:
     branches: [main]
@@ -53,8 +53,7 @@ jobs:
   deploy:
     name: Deploy
     # Publish only from main, never from pull requests
-    #if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    if: github.event_name != 'pull_request'   # TEMP: restore the main-only condition after testing
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
