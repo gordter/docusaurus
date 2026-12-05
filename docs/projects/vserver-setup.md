@@ -14,7 +14,7 @@ This page documents how I configured my very first cloud server instance in the 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
 
 <GithubLinkAdmonition 
-    link="https://github.com/gordter/docusaurus"
+    link="https://github.com/gordter/dso-blog"
     title="Github Tip" 
     type="tip"
 />

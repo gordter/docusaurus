@@ -14,7 +14,7 @@ Diese Seite dokumentiert, wie ich meine allererste Cloud-Server-Instanz im DevSe
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
 
 <GithubLinkAdmonition 
-    link="https://github.com/gordter/docusaurus"
+    link="https://github.com/gordter/dso-blog"
     title="GitHub-Tipp" 
     type="tip"
 />

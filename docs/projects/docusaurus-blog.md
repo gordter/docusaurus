@@ -29,7 +29,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
 
 <GithubLinkAdmonition 
-    link="https://github.com/gordter/docusaurus"
+    link="https://github.com/gordter/dso-blog"
     title="Github Tip" 
     type="tip"
 >
@@ -41,8 +41,8 @@ Checkout this repository to see the code/implementation
 1. Clone the repository and install the dependencies:
 
    ```bash
-   git clone https://github.com/gordter/docusaurus.git
-   cd docusaurus
+   git clone https://github.com/gordter/dso-blog.git
+   cd dso-blog
    npm ci
    ```
 
@@ -80,12 +80,12 @@ These are the steps I followed to turn the template into my own site.
 
 1. `title`: **Gorden's DSO Learning Journal / Blog**, so it is clear that this is my learning journal and portfolio.
 2. `tagline`: *"Passionate about building secure, efficient, and reliable systems."*
-3. `url`: default changed to my GitHub Pages domain, `https://gordter.github.io`; `baseUrl` defaults to `/docusaurus/`.
+3. `url`: default changed to my GitHub Pages domain, `https://gordter.github.io`; `baseUrl` defaults to `/dso-blog/`.
 4. Repository URL: a TypeScript variable reads it from the environment, with a default, in the same way as the existing `blogEnabled` variable:
 
    ```ts
    const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
-   const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/docusaurus';
+   const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
    ```
 
 5. `editUrl` of the docs **and** the blog use this variable: `` `${gitRepoUrl}/blob/main` ``.
@@ -98,7 +98,7 @@ These are the steps I followed to turn the template into my own site.
 
 **`example.env`**
 
-8. Added `GIT_REPOSITORY_URL=https://github.com/gordter/docusaurus` and `BLOG_ENABLED=true`, and replaced the template's placeholder values (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) with the values of this repository. The CI workflow builds the site from this file (`cp example.env .env`), so these values decide what gets deployed. The file holds no secrets; `.env` itself is ignored by Git.
+8. Added `GIT_REPOSITORY_URL=https://github.com/gordter/dso-blog` and `BLOG_ENABLED=true`, and replaced the template's placeholder values (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) with the values of this repository. The CI workflow builds the site from this file (`cp example.env .env`), so these values decide what gets deployed. The file holds no secrets; `.env` itself is ignored by Git.
 
 **`README.md`**
 
@@ -109,11 +109,24 @@ These are the steps I followed to turn the template into my own site.
 **GitHub settings**
 
 12. *Settings → Pages → Build and deployment*: set **Source** to **GitHub Actions**, so the workflow can publish the site.
+13. Removed the old deployment: before, `USE_SSH=true npm run deploy` built the site locally and pushed the build files to the `gh-pages` branch. The workflow now uploads the build straight to GitHub Pages, so the `gh-pages` branch, `DEPLOYMENT_BRANCH` and `USE_SSH` are no longer needed, and build files can never end up on a source branch again.
 
 **Other changes**
 
 - The Docker image builds with `DEPLOYMENT_URL=https://gordter.github.io`.
 - `tsconfig.json`: removed `"ignoreDeprecations": "6.0"`, which broke `npm run typecheck` with *TS5103: Invalid value for '--ignoreDeprecations'*.
+- **Security fixes:** `npm audit` reported 23 vulnerabilities after a clean install, all in four packages that Docusaurus 3.10.2 pulls in indirectly (`serialize-javascript`, `tinypool`, `uuid`, `websocket-driver`). `npm audit fix` could not update them, and `npm audit fix --force` would have downgraded Docusaurus to 3.7.0. Instead, an `overrides` section in `package.json` pins the patched versions:
+
+  ```json title="package.json"
+  "overrides": {
+    "serialize-javascript": ">7.1.2",
+    "tinypool": ">=2.1.2",
+    "uuid": "^11.1.1",
+    "websocket-driver": ">0.8.2"
+  }
+  ```
+
+- **Repository renamed** from `docusaurus` to `dso-blog`. GitHub redirects the old repository URL, but not the GitHub Pages URL, so `baseUrl` (`/dso-blog/`), `GITHUB_PROJECT`, `GIT_REPOSITORY_URL` and all links in the docs had to change. The site now lives at https://gordter.github.io/dso-blog/.
 - All work happened on the feature branch and is merged into `main` through a pull request.
 
 ### 2. Content clean-up
@@ -211,7 +224,7 @@ The global styles are split into small modules. `src/css/custom.css` only import
   - `docusaurus-plugin-content-docs/current/…`: translated docs (knowledge base and projects)
   - `docusaurus-plugin-content-blog/`, `docusaurus-plugin-content-pages/`: blog post and pages
 - Docs without a German file fall back to the English version (e.g. the Docusaurus guides).
-- `npm run build` builds both languages; German is served under `/docusaurus/de/`.
+- `npm run build` builds both languages; German is served under `/dso-blog/de/`.
 
 ### 9. Site-wide extras
 
@@ -232,6 +245,10 @@ The global styles are split into small modules. `src/css/custom.css` only import
 - **Scroll containers clip box shadows.** A slider with `overflow-x: auto` needs padding around its cards (and a negative margin to keep the alignment), at least as large as the hover shadow.
 - **Remote `@import` rules in CSS are fragile.** After other rules they are ignored; self-hosting the fonts removes the problem and the dependency on Google.
 - **Animate the gradient, not the element.** Rotating a masked circle redraws its edges every frame and makes them grainy; animating the gradient angle through `@property` keeps the edges still.
+- **Never run `npm audit fix --force` on a Docusaurus site.** It "fixes" deep dependencies by installing an older major version of `@docusaurus/core`. `overrides` in `package.json` fix only the affected packages.
+- **Never let a deployment push build files to the branch with the source code.** `docusaurus deploy` with the deployment branch set to `main` overwrote the source. Deploying through GitHub Actions uploads the build directly and needs no build branch at all.
+- **A squash merge makes the local `main` diverge.** GitHub creates a new commit, while the local branch keeps the original one. Start every feature branch from the remote: `git switch -c feature/<name> origin/main`, and set `git config pull.ff only`.
+- **Renaming a repository changes the GitHub Pages URL without a redirect.** `baseUrl` has to change with it, or the site loads without styles and its links break.
 
 ## Further References
 

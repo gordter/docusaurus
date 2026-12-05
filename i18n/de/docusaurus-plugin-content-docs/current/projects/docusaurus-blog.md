@@ -30,7 +30,7 @@ und einer deutschen Übersetzung.
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
 
 <GithubLinkAdmonition 
-    link="https://github.com/gordter/docusaurus"
+    link="https://github.com/gordter/dso-blog"
     title="GitHub-Tipp" 
     type="tip"
 >
@@ -42,8 +42,8 @@ Schau dir dieses Repository an, um den Code und die Umsetzung zu sehen.
 1. Repository klonen und Abhängigkeiten installieren:
 
    ```bash
-   git clone https://github.com/gordter/docusaurus.git
-   cd docusaurus
+   git clone https://github.com/gordter/dso-blog.git
+   cd dso-blog
    npm ci
    ```
 
@@ -81,12 +81,12 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 
 1. `title`: **Gorden's DSO Learning Journal / Blog**, damit klar ist, dass es mein Lerntagebuch und Portfolio ist.
 2. `tagline`: *„Passionate about building secure, efficient, and reliable systems.“*
-3. `url`: Standardwert auf meine GitHub-Pages-Domain `https://gordter.github.io` geändert; `baseUrl` ist standardmäßig `/docusaurus/`.
+3. `url`: Standardwert auf meine GitHub-Pages-Domain `https://gordter.github.io` geändert; `baseUrl` ist standardmäßig `/dso-blog/`.
 4. Repository-URL: Eine TypeScript-Variable liest sie aus der Umgebung, mit Standardwert, genauso wie die vorhandene Variable `blogEnabled`:
 
    ```ts
    const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
-   const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/docusaurus';
+   const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
    ```
 
 5. Die `editUrl` der Doku **und** des Blogs nutzt diese Variable: `` `${gitRepoUrl}/blob/main` ``.
@@ -99,7 +99,7 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 
 **`example.env`**
 
-8. `GIT_REPOSITORY_URL=https://github.com/gordter/docusaurus` und `BLOG_ENABLED=true` ergänzt und die Platzhalter der Vorlage (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) durch die Werte dieses Repositorys ersetzt. Der CI-Workflow baut die Seite aus dieser Datei (`cp example.env .env`), diese Werte bestimmen also, was veröffentlicht wird. Die Datei enthält keine Geheimnisse; die `.env` selbst wird von Git ignoriert.
+8. `GIT_REPOSITORY_URL=https://github.com/gordter/dso-blog` und `BLOG_ENABLED=true` ergänzt und die Platzhalter der Vorlage (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) durch die Werte dieses Repositorys ersetzt. Der CI-Workflow baut die Seite aus dieser Datei (`cp example.env .env`), diese Werte bestimmen also, was veröffentlicht wird. Die Datei enthält keine Geheimnisse; die `.env` selbst wird von Git ignoriert.
 
 **`README.md`**
 
@@ -110,11 +110,24 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 **GitHub-Einstellungen**
 
 12. *Settings → Pages → Build and deployment*: **Source** auf **GitHub Actions** gestellt, damit der Workflow die Seite veröffentlichen kann.
+13. Das alte Deployment entfernt: Vorher hat `USE_SSH=true npm run deploy` die Seite lokal gebaut und die Build-Dateien in den Branch `gh-pages` gepusht. Der Workflow lädt den Build jetzt direkt zu GitHub Pages hoch; der Branch `gh-pages`, `DEPLOYMENT_BRANCH` und `USE_SSH` werden nicht mehr gebraucht, und Build-Dateien können nie wieder in einem Quellcode-Branch landen.
 
 **Weitere Änderungen**
 
 - Das Docker-Image wird mit `DEPLOYMENT_URL=https://gordter.github.io` gebaut.
 - `tsconfig.json`: `"ignoreDeprecations": "6.0"` entfernt, weil `npm run typecheck` damit mit *TS5103: Invalid value for '--ignoreDeprecations'* abbrach.
+- **Sicherheitsupdates:** `npm audit` meldete nach einer sauberen Neuinstallation 23 Schwachstellen, alle in vier Paketen, die Docusaurus 3.10.2 indirekt mitbringt (`serialize-javascript`, `tinypool`, `uuid`, `websocket-driver`). `npm audit fix` konnte sie nicht aktualisieren, und `npm audit fix --force` hätte Docusaurus auf 3.7.0 zurückgestuft. Stattdessen legt ein Abschnitt `overrides` in der `package.json` die gepatchten Versionen fest:
+
+  ```json title="package.json"
+  "overrides": {
+    "serialize-javascript": ">7.1.2",
+    "tinypool": ">=2.1.2",
+    "uuid": "^11.1.1",
+    "websocket-driver": ">0.8.2"
+  }
+  ```
+
+- **Repository umbenannt** von `docusaurus` in `dso-blog`. GitHub leitet die alte Repository-URL weiter, aber nicht die GitHub-Pages-URL; deshalb mussten `baseUrl` (`/dso-blog/`), `GITHUB_PROJECT`, `GIT_REPOSITORY_URL` und alle Links in der Doku angepasst werden. Die Seite liegt jetzt unter https://gordter.github.io/dso-blog/.
 - Alle Arbeiten fanden auf dem Feature-Branch statt und werden per Pull Request in `main` gemergt.
 
 ### 2. Inhalte aufgeräumt
@@ -212,7 +225,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
   - `docusaurus-plugin-content-docs/current/…`: übersetzte Doku (Wissensdatenbank und Projekte)
   - `docusaurus-plugin-content-blog/`, `docusaurus-plugin-content-pages/`: Blogbeitrag und Seiten
 - Seiten ohne deutsche Datei fallen auf die englische Version zurück (z. B. die Docusaurus-Anleitungen).
-- `npm run build` baut beide Sprachen; Deutsch liegt unter `/docusaurus/de/`.
+- `npm run build` baut beide Sprachen; Deutsch liegt unter `/dso-blog/de/`.
 
 ### 9. Seitenweite Extras
 
@@ -233,6 +246,10 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 - **Scroll-Container schneiden Schatten ab.** Ein Slider mit `overflow-x: auto` braucht Innenabstand um die Karten (und einen negativen Außenabstand für die Ausrichtung), mindestens so groß wie der Hover-Schatten.
 - **Externe `@import`-Regeln in CSS sind fehleranfällig.** Nach anderen Regeln werden sie ignoriert; selbst gehostete Schriften lösen das Problem und die Abhängigkeit von Google.
 - **Den Verlauf animieren, nicht das Element.** Ein maskierter, rotierender Kreis wird in jedem Frame neu gezeichnet und bekommt pixelige Kanten; den Winkel des Verlaufs über `@property` zu animieren, lässt die Kanten ruhig.
+- **`npm audit fix --force` nie auf einer Docusaurus-Seite ausführen.** Es „repariert“ tiefe Abhängigkeiten, indem es eine ältere Hauptversion von `@docusaurus/core` installiert. `overrides` in der `package.json` beheben nur die betroffenen Pakete.
+- **Ein Deployment darf Build-Dateien nie in den Branch mit dem Quellcode pushen.** `docusaurus deploy` mit `main` als Deployment-Branch hat den Quellcode überschrieben. Das Deployment über GitHub Actions lädt den Build direkt hoch und braucht gar keinen Build-Branch.
+- **Ein Squash-Merge lässt das lokale `main` abweichen.** GitHub erzeugt einen neuen Commit, der lokale Branch behält den ursprünglichen. Jeden Feature-Branch vom Remote aus starten: `git switch -c feature/<name> origin/main`, und `git config pull.ff only` setzen.
+- **Das Umbenennen eines Repositorys ändert die GitHub-Pages-URL ohne Weiterleitung.** `baseUrl` muss mitgeändert werden, sonst lädt die Seite ohne Styles und ihre Links funktionieren nicht.
 
 ## Weiterführende Links
 

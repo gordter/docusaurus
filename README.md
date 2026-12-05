@@ -2,7 +2,7 @@
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
-Live site: https://gordter.github.io/docusaurus/
+Live site: https://gordter.github.io/dso-blog/
 
 ## Repository Description
 
@@ -18,14 +18,12 @@ This repository hosts my DevSecOps learning journal and portfolio, built with Do
   - [Configuration](#configuration)
   - [Repository Structure](#repository-structure)
   - [Deployment](#deployment)
-    - [Deploy to Github Pages](#deploy-to-github-pages)
-    - [Automation](#automation)
 
 ## Quickstart
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v24 or later recommended)
+- [Node.js](https://nodejs.org/) v26 or later (see `engines` in `package.json`)
 
 1. Installation
 
@@ -66,8 +64,7 @@ The site reads its settings from environment variables (`.env`). `example.env` c
 | Variable | Description |
 |---|---|
 | `DEPLOYMENT_URL` | Production URL of the site, e.g. `https://gordter.github.io` |
-| `BASE_URL` | Path the site is served under, e.g. `/docusaurus/` |
-| `DEPLOYMENT_BRANCH` | Branch used by `npm run deploy` |
+| `BASE_URL` | Path the site is served under, e.g. `/dso-blog/` |
 | `GITHUB_ORG` | GitHub user or organization that owns the repository |
 | `GITHUB_PROJECT` | Name of the GitHub repository |
 | `GIT_REPOSITORY_URL` | Repository URL, used for the GitHub links and the "edit this page" links |
@@ -97,7 +94,7 @@ The repository is organized as follows:
 - `example.env`: template for the environment variables (see [Configuration](#configuration)).
 - `sidebars.ts`: Configures the structure of sidebars in the documentation section.
 - `docusaurus.config.ts`: Main configuration file for customizing and managing Docusaurus behavior.
-- `package.json`, `package-lock.json`: dependencies and npm scripts.
+- `package.json`, `package-lock.json`: dependencies and npm scripts. The `overrides` section in `package.json` pins patched versions of vulnerable packages that Docusaurus pulls in indirectly.
 - `tsconfig.json`, `babel.config.js`: TypeScript and Babel configuration.
 - `LICENSE`: license of the project.
 - `build/`: Generated after running the `npm run build` command (not committed). Contains the static website files ready for deployment.
@@ -109,22 +106,5 @@ New content can be added as follows:
 - Add German translations of a page at the same path under `i18n/de/`.
 
 ## Deployment
-### Deploy to Github Pages
 
-To deploy using SSH:
-
-```
-$ USE_SSH=true npm run deploy
-```
-
-To deploy without using SSH, run:
-
-```
-$ GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
-
-### Automation
-
-The website is automatically deployed to GitHub Pages using a preconfigured GitHub Actions workflow. Whenever a commit is pushed to the `gh-pages` branch, the workflow automatically builds and deploys the updated website.
+The website is deployed automatically to GitHub Pages by a prepared GitHub Actions workflow whenever a commit is pushed to the `main` branch. No manual deployment step is needed.

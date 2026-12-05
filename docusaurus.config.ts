@@ -6,7 +6,7 @@ import {config as dotenvconfig}  from "dotenv";
 dotenvconfig();
 
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
-const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/docusaurus';
+const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
 
 // Code block themes: keep the github / dracula token colors,
 // but use backgrounds that match the cyber look of the site.
@@ -33,7 +33,7 @@ const config: Config = {
   favicon: 'img/favicon/favicon.ico',
 
   url: process.env.DEPLOYMENT_URL ?? "https://gordter.github.io",
-  baseUrl: process.env.BASE_URL ?? "/docusaurus/",
+  baseUrl: process.env.BASE_URL ?? "/dso-blog/",
 
   organizationName: process.env.GITHUB_ORG,
   projectName: process.env.GITHUB_PROJECT,
