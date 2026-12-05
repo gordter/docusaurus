@@ -29,12 +29,6 @@
   "course.progressValue": {
     "message": "{done}/{total} Module · {percent} %"
   },
-  "course.optional": {
-    "message": "optional"
-  },
-  "course.optionalNote": {
-    "message": "Modul 12 ist optional, ebenso die zugehörige Prüfung."
-  },
   "course.duration.1day": {
     "message": "1 Tag"
   },
@@ -102,10 +96,10 @@
     "message": "geplant"
   },
   "notes.heading": {
-    "message": "Was ich dokumentiert habe"
+    "message": "Notizen"
   },
   "notes.subheading": {
-    "message": "Einträge aus der Wissensdatenbank und praktische Projekte aus dem Kurs."
+    "message": "Einträge aus der Wissensdatenbank."
   },
   "notes.readMore": {
     "message": "Notizen lesen"
@@ -145,5 +139,38 @@
   },
   "notes.security.description": {
     "message": "Das „Sec“ in DevSecOps: Security Management, Abhängigkeits- und Image-Scans sowie statische Codeanalyse in der CI."
+  },
+  "course.optionalBadge": {
+    "message": "optional · Prüfung freiwillig"
+  },
+  "notes.python.title": {
+    "message": "Python"
+  },
+  "notes.python.description": {
+    "message": "Python-Grundlagen für Automatisierung und Security-Skripte: Syntax, Datenstrukturen und Standardbibliothek, als Basis für eigene Tools."
+  },
+  "notes.docusaurus.title": {
+    "message": "Projekt: Docusaurus-Blog"
+  },
+  "notes.docusaurus.description": {
+    "message": "Diese Seite: die Docusaurus-Vorlage, ausgebaut zu meinem Lerntagebuch, mit eigenem Design, Kurs-Roadmap und deutscher Übersetzung."
+  },
+  "notes.slider.previous": {
+    "message": "Vorherige Karten"
+  },
+  "notes.slider.next": {
+    "message": "Nächste Karten"
+  },
+  "footer.backToTop": {
+    "message": "Nach oben"
+  },
+  "header.progress": {
+    "message": "Lesefortschritt"
+  },
+  "projects.heading": {
+    "message": "Projekte"
+  },
+  "projects.subheading": {
+    "message": "Praktische Projekte aus dem Kurs."
   }
 }

@@ -80,7 +80,12 @@ The repository is organized as follows:
 - `blog/`: Contains markdown files for blog posts, plus `authors.yml` and `tags.yml`. Blog-related metadata is automatically picked up by the Docusaurus configuration.
 - `docs/`: Contains markdown files for documentation (knowledge base, projects, guides). The sidebar is generated from this folder structure; `_category_.yaml` files set labels, order and sidebar icons.
 - `i18n/de/`: German translations: UI texts (`code.json`), navbar and footer, sidebar labels, and translated docs and blog posts. Pages without a German file fall back to English.
-- `src/`: Contains custom React components (`components/HomepageFeatures`, `components/GithubLinkAdmonition`), the homepage (`pages/index.tsx`) and the global styles (`css/custom.css`).
+- `src/`: Contains the site's own code:
+  - `components/`: custom React components (`HomepageFeatures`, `GithubLinkAdmonition`)
+  - `pages/index.tsx`: the homepage
+  - `theme/Root.tsx`: wraps every page; adds the scroll progress bar and the back-to-top button
+  - `css/`: global styles. `custom.css` imports the modules in `base/` (fonts, design tokens), `layout/` (navbar, sidebar, footer), `content/` (code, tables, cards) and `components/`
+  - `fonts/`: self-hosted fonts (Inter, JetBrains Mono, Space Grotesk), each with its licence (`OFL.txt`)
 - `static/`: Stores static assets served directly without processing:
   - `img/logo.svg`, `img/logo-dark.svg`: site logo for light and dark mode
   - `img/favicon/`: favicons and web manifest

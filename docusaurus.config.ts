@@ -92,6 +92,8 @@ const config: Config = {
       defaultMode: 'dark',
       respectPrefersColorScheme: false,
     },
+    // tints the browser UI on mobile (address bar, overscroll area)
+    metadata: [{name: 'theme-color', content: '#070b12'}],
     navbar: {
       title: 'Home',
       logo: {
@@ -105,6 +107,7 @@ const config: Config = {
           sidebarId: 'tutorialSidebar',
           position: 'left',
           label: 'Docs',
+          className: 'navbar__item--main', // stays in the bar on mobile, not in the menu
         },
         {
           type: 'localeDropdown',
@@ -143,7 +146,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Gorden · All rights reserved.<br /><span>(extended from the developer-akademie-starter)</span><br /><span>powered by Docusaurus.</span>`,
+      copyright: `<span class="footer__copyright-main">Copyright © ${new Date().getFullYear()} Gorden · All rights reserved.</span><br /><span class="footer__copyright-extended">(extended from the developer-akademie-starter)</span><br /><span class="footer__copyright-powered">powered by <a href="https://docusaurus.io" target="_blank" rel="noopener noreferrer">Docusaurus</a>.</span>`,
     },
     prism: {
       theme: cyberLightCodeTheme,
@@ -166,7 +169,7 @@ const config: Config = {
 
 
 if (blogEnabled) {
-  (config.themeConfig?.navbar as any).items.push({to: '/blog', label: 'Blog', position: 'left'});
+  (config.themeConfig?.navbar as any).items.push({to: '/blog', label: 'Blog', position: 'left', className: 'navbar__item--main'});
   (
     config.themeConfig?.footer as any
   ).links[0].items.push({

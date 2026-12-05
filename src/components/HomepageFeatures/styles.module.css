@@ -26,14 +26,6 @@
   margin-top: 5rem;
 }
 
-.footnote {
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.7rem;
-  color: var(--ifm-color-content-secondary);
-  text-align: right;
-  margin: 0;
-}
-
 /* ---------- Progress bar ---------- */
 .progress {
   max-width: 560px;
@@ -84,8 +76,30 @@
   color: var(--ifm-color-content-secondary);
 }
 
-.optionalTag {
-  color: #9b85ff;
+/* duration + optional badge share the bottom line of a roadmap card */
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.optionalBadge {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  color: #b4a3ff;
+  background: rgba(123, 92, 255, 0.14);
+  border: 1px solid rgba(123, 92, 255, 0.55);
+  white-space: nowrap;
+}
+
+:global(html[data-theme='light']) .optionalBadge {
+  color: #5b3fd9;
 }
 
 .featureSvg.featureSvgSmall {
@@ -218,16 +232,25 @@ img.featureSvg {
 }
 
 .statusDone::before {
-  content: '✓';
-  font-size: 1.15rem;
-  font-weight: 900;
-  margin: -0.2rem 0;
+  content: '';
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* in progress: solid teal, no glow */
 .statusProgress {
   color: #021414;
   background: #00d4d5;
+}
+
+/* light mode: a soft tint instead of the solid teal pill */
+:global(html[data-theme='light']) .statusProgress {
+  color: #00797b;
+  background: rgba(0, 174, 176, 0.12);
+  border-color: rgba(0, 174, 176, 0.45);
 }
 
 .statusProgress::before {
@@ -276,6 +299,8 @@ img.featureSvg {
 .cardPlanned .featureSvg,
 .cardPlanned .module,
 .cardPlanned h3,
+.cardPlanned p,
+.cardPlanned .more,
 .cardPlanned .duration,
 .cardPlanned .status {
   opacity: 0.5;
@@ -311,5 +336,156 @@ img.featureSvg {
     --ifm-col-width: 100%;
     flex-basis: 100%;
     max-width: 100%;
+  }
+}
+
+/* ---------- Notes | Projects ---------- */
+/* Three equal columns: Notes take two, Projects one, so all cards are the same width */
+.docsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 3rem;
+}
+
+.docsNotes {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.docsProjects {
+  min-width: 0;
+}
+
+.groupHead {
+  margin-bottom: 1.25rem;
+}
+
+.groupHead h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 0.35rem;
+}
+
+.groupHead p {
+  color: var(--ifm-color-content-secondary);
+  margin: 0;
+}
+
+/* ---------- Slider ---------- */
+/* Cards fill column by column; --slider-cols × --slider-rows cards are visible */
+.slider {
+  --slider-gap: 1.5rem;
+  --slider-cols: 2;
+  --slider-rows: 2;
+  /* space around the cards for the hover glow (0 0 24px 2px + 4px lift).
+     Never larger than the gap, or the next hidden card would peek in. */
+  --shadow-room: var(--slider-gap);
+  position: relative;
+}
+
+.sliderNotes {
+  --slider-cols: 2;
+}
+
+.sliderProjects {
+  --slider-cols: 1;
+}
+
+.sliderTrack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--slider-cols) - 1) * var(--slider-gap)) / var(--slider-cols));
+  grid-template-rows: repeat(var(--slider-rows), auto);
+  gap: var(--slider-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--shadow-room);
+  scrollbar-width: none;
+  /* room around the cards for the hover lift and shadow, which a scroll box clips;
+     the negative margin keeps the cards aligned with the headings */
+  padding: calc(var(--shadow-room) + 0.5rem) var(--shadow-room) calc(var(--shadow-room) + 0.5rem);
+  margin: calc(-1 * (var(--shadow-room) + 0.5rem)) calc(-1 * var(--shadow-room)) calc(-1 * var(--shadow-room));
+}
+
+.sliderTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.sliderNav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* round buttons: the ring is an inset shadow, which renders smoother than a 1px border */
+.sliderButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: transparent;
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.sliderButton svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sliderButton:hover:not(:disabled) {
+  background: rgba(0, 212, 213, 0.12);
+}
+
+.sliderButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Tablet: Notes and Projects stacked, 2 cards side by side, arrows centred */
+@media screen and (max-width: 996px) {
+  .docsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docsNotes {
+    grid-column: auto;
+  }
+
+  .sliderProjects {
+    --slider-cols: 2;
+    --slider-rows: 1;
+  }
+
+  .sliderNav {
+    justify-content: center;
+  }
+}
+
+/* Phone: one card at a time, swipe or use the arrows */
+@media screen and (max-width: 576px) {
+  .slider,
+  .sliderNotes,
+  .sliderProjects {
+    --slider-cols: 1;
+    --slider-rows: 1;
+    --slider-gap: 1rem;
   }
 }

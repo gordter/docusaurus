@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import {useEffect, useRef, useState, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
@@ -110,7 +110,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.python,
     status: 'planned',
     to: '',
-    description: translate({id: 'notes.python.description', message: '...'}),
+    description: translate({id: 'notes.python.description', message: 'Python fundamentals for automation and security scripting: syntax, data structures and the standard library, as the base for my own tools.'}),
   },
   {
     label: 'project/docusaurus-blog',
@@ -118,7 +118,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.docusaurus,
     status: 'done',
     to: '/docs/projects/docusaurus-blog',
-    description: translate({id: 'notes.docusaurus.description', message: '...'}),
+    description: translate({id: 'notes.docusaurus.description', message: 'This site: the Docusaurus template turned into my learning journal, with its own design, a course roadmap and a German translation.'}),
   },
   {
     label: 'project/v-server',
@@ -173,17 +173,16 @@ function ScheduleCard({num, title, duration, Svg, status, optional}: CourseModul
           <Svg className={clsx(styles.featureSvg, styles.featureSvgSmall)} aria-hidden="true" />
           <StatusBadge status={status} />
         </div>
-        <span className={styles.module}>
-          module_{String(num).padStart(2, '0')}
+        <span className={styles.module}>module_{String(num).padStart(2, '0')}</span>
+        <Heading as="h3">{title}</Heading>
+        <div className={styles.cardFoot}>
+          <span className={styles.duration}>⏱ {duration}</span>
           {optional && (
-            <span className={styles.optionalTag}>
-              {' · '}
-              <Translate id="course.optional">optional</Translate>
+            <span className={styles.optionalBadge}>
+              <Translate id="course.optionalBadge">optional · exam voluntary</Translate>
             </span>
           )}
-        </span>
-        <Heading as="h3">{title}</Heading>
-        <span className={styles.duration}>⏱ {duration}</span>
+        </div>
       </div>
     </div>
   );
@@ -207,14 +206,87 @@ function Feature({label, title, Svg, status, to, description}: FeatureItem) {
     </>
   );
 
+  const planned = status === 'planned' && styles.cardPlanned;
+  return to ? (
+    <Link to={to} className={clsx(styles.featureCard, styles.featureLink, planned)}>
+      {body}
+    </Link>
+  ) : (
+    <div className={clsx(styles.featureCard, planned)}>{body}</div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Slider for the documentation cards                                 */
+/*  Desktop: 3 columns × 2 rows = 6 cards visible, scroll by column.   */
+/*  Cards fill column by column, so the last cards scroll in last.     */
+/*  Tablet: 2 × 2. Phone: one card, swipe.                             */
+/* ------------------------------------------------------------------ */
+
+// planned cards go to the end (sort is stable: the rest keeps its order)
+const plannedLast = (items: FeatureItem[]): FeatureItem[] =>
+  [...items].sort((a, b) => Number(a.status === 'planned') - Number(b.status === 'planned'));
+
+function FeatureSlider({items, className}: {items: FeatureItem[]; className?: string}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return undefined;
+    const update = () => {
+      setAtStart(track.scrollLeft <= 1);
+      setAtEnd(track.scrollLeft + track.clientWidth >= track.scrollWidth - 1);
+    };
+    update();
+    track.addEventListener('scroll', update, {passive: true});
+    window.addEventListener('resize', update);
+    return () => {
+      track.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  const scrollByColumn = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    const slide = track?.querySelector<HTMLElement>(`.${styles.slide}`);
+    if (!track || !slide) return;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    track.scrollBy({left: direction * (slide.offsetWidth + gap), behavior: reduceMotion ? 'auto' : 'smooth'});
+  };
+
+  const hasOverflow = !(atStart && atEnd);
+
   return (
-    <div className={clsx('col col--4', styles.col)}>
-      {to ? (
-        <Link to={to} className={clsx(styles.featureCard, styles.featureLink)}>
-          {body}
-        </Link>
-      ) : (
-        <div className={styles.featureCard}>{body}</div>
+    <div className={clsx(styles.slider, className)}>
+      <div ref={trackRef} className={styles.sliderTrack}>
+        {items.map((props) => (
+          <div key={props.label} className={styles.slide}>
+            <Feature {...props} />
+          </div>
+        ))}
+      </div>
+      {hasOverflow && (
+        <div className={styles.sliderNav}>
+          <button
+            type="button"
+            className={styles.sliderButton}
+            onClick={() => scrollByColumn(-1)}
+            disabled={atStart}
+            aria-label={translate({id: 'notes.slider.previous', message: 'Previous cards'})}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <button
+            type="button"
+            className={styles.sliderButton}
+            onClick={() => scrollByColumn(1)}
+            disabled={atEnd}
+            aria-label={translate({id: 'notes.slider.next', message: 'Next cards'})}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
       )}
     </div>
   );
@@ -225,26 +297,37 @@ export default function HomepageFeatures(): ReactNode {
   const required = schedule.filter((m) => !m.optional);
   const done = required.filter((m) => m.status === 'done').length;
   const percent = Math.round((done / required.length) * 100);
+  const features = getFeatureList();
+  const notes = features.filter((f) => !f.label.startsWith('project/'));
+  const projects = features.filter((f) => f.label.startsWith('project/'));
 
   return (
     <section className={styles.features}>
       <div className="container">
-        {/* ---- Notes & projects ---- */}
-        <div className={styles.sectionHead}>
-          {/*<span className={styles.eyebrow}>// training log · notes &amp; projects</span>*/}
-          <Heading as="h2">
-            <Translate id="notes.heading">What I Have Documented</Translate>
-          </Heading>
-          <p>
-            <Translate id="notes.subheading">
-              Knowledge base entries and hands-on projects from the course.
-            </Translate>
-          </p>
-        </div>
-        <div className="row">
-          {getFeatureList().map((props) => (
-            <Feature key={props.label} {...props} />
-          ))}
+        {/* ---- Notes | Projects, side by side ---- */}
+        <div className={styles.docsGrid}>
+          <div className={styles.docsNotes}>
+            <div className={styles.groupHead}>
+              <Heading as="h2">
+                <Translate id="notes.heading">Notes</Translate>
+              </Heading>
+              <p>
+                <Translate id="notes.subheading">Knowledge base entries from the course.</Translate>
+              </p>
+            </div>
+            <FeatureSlider items={plannedLast(notes)} className={styles.sliderNotes} />
+          </div>
+          <div className={styles.docsProjects}>
+            <div className={styles.groupHead}>
+              <Heading as="h2">
+                <Translate id="projects.heading">Projects</Translate>
+              </Heading>
+              <p>
+                <Translate id="projects.subheading">Hands-on projects from the course.</Translate>
+              </p>
+            </div>
+            <FeatureSlider items={plannedLast(projects)} className={styles.sliderProjects} />
+          </div>
         </div>
 
         {/* ---- Course schedule ---- */}
@@ -283,9 +366,6 @@ export default function HomepageFeatures(): ReactNode {
             <ScheduleCard key={m.num} {...m} />
           ))}
         </div>
-        <p className={styles.footnote}>
-          <Translate id="course.optionalNote">Module 12 is optional, and so is its exam.</Translate>
-        </p>
       </div>
     </section>
   );
