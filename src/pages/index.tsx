@@ -14,10 +14,12 @@ function HomepageHeader() {
       <div className="container">
         <Heading as="h1" className="hero__title">
           <span className={styles.titleOwner}>
-            <Translate id="homepage.hero.owner">Gorden's</Translate>
+            <Translate id="homepage.hero.owner">DevSecOps</Translate>
           </span>
+          {/* keeps title as two words for screen readers and search engines */}
+          {' '}
           <span className={styles.titleMain}>
-            <Translate id="homepage.hero.title">DSO Learning Journal / Blog</Translate>
+            <Translate id="homepage.hero.title">Documentation & Blog</Translate>
           </span>
         </Heading>
         <p className="hero__subtitle">

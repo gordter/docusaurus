@@ -6,7 +6,7 @@ import {config as dotenvconfig}  from "dotenv";
 dotenvconfig();
 
 const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
-const gitRepoUrl = process.env.GIT_REPOSITORY_URL;
+const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/docusaurus';
 
 // Code block themes: keep the github / dracula token colors,
 // but use backgrounds that match the cyber look of the site.
@@ -32,7 +32,7 @@ const config: Config = {
   tagline: 'Passionate about building secure, efficient, and reliable systems.',
   favicon: 'img/favicon/favicon.ico',
 
-  url: process.env.DEPLOYMENT_URL ?? "https://github.io",
+  url: process.env.DEPLOYMENT_URL ?? "https://gordter.github.io",
   baseUrl: process.env.BASE_URL ?? "/docusaurus/",
 
   organizationName: process.env.GITHUB_ORG,
@@ -124,12 +124,8 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
-              to: '/docs/guides/intro',
-            },
-            {
               label: 'Projects',
-              to: '/docs/guides/intro',
+              to: '/docs/projects/overview',
             },
           ],
         },
@@ -147,7 +143,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Gorden · All rights reserved.<br /><span>(extended from the developer-akademie-starter)</span>`,
+      copyright: `Copyright © ${new Date().getFullYear()} Gorden · All rights reserved.<br /><span>(extended from the developer-akademie-starter)</span><br /><span>powered by Docusaurus.</span>`,
     },
     prism: {
       theme: cyberLightCodeTheme,

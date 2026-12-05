@@ -117,6 +117,10 @@ h1, h2, h3, h4 {
   font-weight: 700;
 }
 
+.navbar__brand b {
+  padding: var(--ifm-navbar-item-padding-vertical) 0;
+}
+
 .navbar__brand b,
 .navbar__link {
   position: relative;
@@ -137,9 +141,12 @@ h1, h2, h3, h4 {
   transition: width .3s ease;
 }
 
-.navbar__brand:hover b::after,
+.navbar__brand:hover b::after {
+  width: 100%;
+}
+
 .navbar__link:not([role=button]):hover::after {
-  width: 80%;
+  width: calc(100% - 2*var(--ifm-navbar-item-padding-horizontal));
 }
 
 .navbar__logo {

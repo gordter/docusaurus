@@ -4,12 +4,27 @@ sidebar_class_name: sidebar-icon sidebar-icon--dino
 
 # Docusaurus-Blog
 
-<!--KURZE BESCHREIBUNG HIER EINFÜGEN -->
-Eine kurze, einfache Beschreibung und Einführung in das Projekt.
+Diese Seite ist mein DevSecOps-Lerntagebuch: ein Docusaurus-3-Projekt auf Basis der
+Starter-Vorlage der Developer Akademie, ausgebaut zu einem persönlichen Blog und einer
+Wissensdatenbank mit eigenem „Cyber-Security“-Look, einer Kurs-Roadmap auf der Startseite
+und einer deutschen Übersetzung.
 
 ## Inhaltsverzeichnis
 
-<!--INHALTSVERZEICHNIS HIER EINFÜGEN -->
+- [Docusaurus-Blog](#docusaurus-blog)
+  - [Inhaltsverzeichnis](#inhaltsverzeichnis)
+  - [Schnellstart](#schnellstart)
+  - [Beschreibung](#beschreibung)
+    - [1. Einrichtung und Konfiguration](#1-einrichtung-und-konfiguration)
+    - [2. Inhalte aufgeräumt](#2-inhalte-aufgeräumt)
+    - [3. Look and Feel](#3-look-and-feel)
+    - [4. Startseite](#4-startseite)
+    - [5. Sidebar-Navigation](#5-sidebar-navigation)
+    - [6. Logo und Favicon](#6-logo-und-favicon)
+    - [7. Dark Mode](#7-dark-mode)
+    - [8. Deutsche Übersetzung (i18n)](#8-deutsche-übersetzung-i18n)
+    - [Erkenntnisse](#erkenntnisse)
+  - [Weiterführende Links](#weiterführende-links)
 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
 
@@ -23,9 +38,179 @@ Schau dir dieses Repository an, um den Code und die Umsetzung zu sehen.
 
 ## Schnellstart
 
-1. X erledigen
-2. Y erledigen
+1. Repository klonen und Abhängigkeiten installieren:
+
+   ```bash
+   git clone https://github.com/gordter/docusaurus.git
+   cd docusaurus
+   npm ci
+   ```
+
+2. Die `.env` aus der Vorlage anlegen und anpassen:
+
+   ```bash
+   cp example.env .env
+   ```
+
+   `example.env` enthält bereits die Werte für dieses Repository, darunter
+   `GIT_REPOSITORY_URL` (GitHub- und „Diese Seite bearbeiten“-Links) und `BLOG_ENABLED=true` (blendet den Blog ein).
+   Die Datei enthält keine Geheimnisse; die eigene `.env` niemals committen.
+
+3. Den Entwicklungsserver starten:
+
+   ```bash
+   npm start          # Englisch
+   npm run start:de   # Deutsch
+   ```
+
+   Der Entwicklungsserver liefert immer nur **eine** Sprache aus. Um den Sprachumschalter
+   auszuprobieren, die Seite stattdessen bauen und ausliefern:
+
+   ```bash
+   npm run build && npm run serve
+   ```
 
 ## Beschreibung
 
+### 1. Einrichtung und Konfiguration
+
+Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
+
+**`docusaurus.config.ts`**
+
+1. `title`: **Gorden's DSO Learning Journal / Blog**, damit klar ist, dass es mein Lerntagebuch und Portfolio ist.
+2. `tagline`: *„Passionate about building secure, efficient, and reliable systems.“*
+3. `url`: Standardwert auf meine GitHub-Pages-Domain `https://gordter.github.io` geändert; `baseUrl` ist standardmäßig `/docusaurus/`.
+4. Repository-URL: Eine TypeScript-Variable liest sie aus der Umgebung, mit Standardwert, genauso wie die vorhandene Variable `blogEnabled`:
+
+   ```ts
+   const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
+   const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/docusaurus';
+   ```
+
+5. Die `editUrl` der Doku **und** des Blogs nutzt diese Variable: `` `${gitRepoUrl}/blob/main` ``.
+6. `navbar`: Titel `Home`, eigenes Logo (`logo.svg` / `logo-dark.svg`) mit dem Alt-Text `DSO Logo`, und der GitHub-Eintrag nutzt `href: gitRepoUrl`.
+7. `footer`:
+   - Spalte **Docs**: Link **Projects** zu `/docs/projects/overview` ergänzt.
+   - Spalte **Community** entfernt.
+   - Spalte **More**: Der GitHub-Link zeigt auf mein Repository (`gitRepoUrl`), ein Link **Template** auf das Vorlagen-Repository.
+   - `copyright`: *„Copyright © [aktuelles Jahr] Gorden · All rights reserved.“* gefolgt von *„(extended from the developer-akademie-starter)“*.
+
+**`example.env`**
+
+8. `GIT_REPOSITORY_URL=https://github.com/gordter/docusaurus` und `BLOG_ENABLED=true` ergänzt und die Platzhalter der Vorlage (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) durch die Werte dieses Repositorys ersetzt. Der CI-Workflow baut die Seite aus dieser Datei (`cp example.env .env`), diese Werte bestimmen also, was veröffentlicht wird. Die Datei enthält keine Geheimnisse; die `.env` selbst wird von Git ignoriert.
+
+**`README.md`**
+
+9. Die Deployment-Doku durch einen kurzen Hinweis ersetzt: Die Seite wird von einem vorbereiteten GitHub-Actions-Workflow nach GitHub Pages veröffentlicht, sobald ein Commit auf den Hauptbranch gepusht wird. Schnellstart und Inhaltsverzeichnis verweisen nicht mehr auf die entfernten Deployment-Schritte.
+10. Den Abschnitt **Contributing** entfernt.
+11. Alle Dateien und Ordner des Repositorys beschrieben, auch die neuen (`i18n/`, Icons, Favicons, `.github/`, `Dockerfile`, `example.env`).
+
+**GitHub-Einstellungen**
+
+12. *Settings → Pages → Build and deployment*: **Source** auf **GitHub Actions** gestellt, damit der Workflow die Seite veröffentlichen kann.
+
+**Weitere Änderungen**
+
+- Das Docker-Image wird mit `DEPLOYMENT_URL=https://gordter.github.io` gebaut.
+- `tsconfig.json`: `"ignoreDeprecations": "6.0"` entfernt, weil `npm run typecheck` damit mit *TS5103: Invalid value for '--ignoreDeprecations'* abbrach.
+- Alle Arbeiten fanden auf dem Feature-Branch statt und werden per Pull Request in `main` gemergt.
+
+### 2. Inhalte aufgeräumt
+
+- Platzhalter-Blogbeiträge, Demo-Anleitungen und der Button „Docusaurus Tutorial – 5min“ aus der Vorlage entfernt.
+- Eigener Autoreneintrag in `blog/authors.yml` mit Avatar (`static/img/gordter.png`), `tags.yml` verkleinert.
+- Aus dem Beispielprojekt wurde diese Seite (`docs/projects/docusaurus-blog.md`); `vserver-setup.md` dokumentiert meinen ersten Cloud-Server.
+- Nicht mehr genutzte Bilder der Vorlage (`docusaurus.png`, `docusaurus-social-card.jpg`, die `undraw_*`-Illustrationen) entfernt.
+
+### 3. Look and Feel
+
+Alle globalen Styles liegen in `src/css/custom.css`.
+
+| Bereich | Was sich geändert hat |
+|---|---|
+| Farben | Primärfarbe Türkis `#00d4d5`, Violett `#7b5cff` als zweiter Akzent; fast schwarzer Hintergrund `#070b12` im Dark Mode |
+| Schriften | Inter (Fließtext), Space Grotesk (Überschriften), JetBrains Mono (Code, Navigation, Labels), geladen über Google Fonts |
+| Hintergrund | Rastermuster mit weichem Türkis-/Violett-Schimmer auf einer fixierten Ebene (`body::before`), damit es immer das ganze Fenster füllt |
+| Navigationsleiste | Halbtransparente „Glas“-Leiste mit Weichzeichner und türkiser Unterkante |
+| Buttons | Monospace-Beschriftung, Leuchten beim Hover |
+| Codeblöcke | Eigene Prism-Themes in `docusaurus.config.ts`: Token-Farben von GitHub/Dracula auf passenden Hintergründen (`#eef4f7` / `#0b111b`), gestaltete Titelleisten, rote Markierung für den Magic Comment `This will error` |
+| Tabellen | Dunkle Kopfzeile mit türkisen Monospace-Überschriften, dezente Streifen, abgerundete Ecken |
+| Footer | Dunklerer Verlauf, symmetrische Verlaufslinie oben, Linkspalten nebeneinander, Copyright-Zeile unter einer Trennlinie, kleinere Schrift |
+
+### 4. Startseite
+
+- **Hero** (`src/pages/index.tsx`, `index.module.css`): dunkler Verlauf mit auslaufendem Raster und Scanlines; der Titel ist geteilt in ein kleines Label `~/GORDENS` und eine große Überschrift mit Farbverlauf; der Slogan sieht aus wie eine Terminalzeile (`> …_` mit blinkendem Cursor); Neon-Button „Zu meinen Projekten“.
+- **Notizen & Projekte** (`src/components/HomepageFeatures`): Karten für Linux, Git, Container, DevOps, das V-Server-Projekt und „Sicherheit in der Pipeline“, jeweils mit Icon, Status-Badge und Link zu den Notizen.
+- **Roadmap**: die 12 Module des 5-monatigen Kurses als Karten mit Dauer und Status, dazu ein Fortschrittsbalken, der die abgeschlossenen Pflichtmodule zählt.
+  - *erledigt*: normale Karte mit grünem ✓-Badge
+  - *in Arbeit*: türkiser Rahmen, gefülltes Icon, pulsierendes Badge
+  - *geplant*: ausgegraut
+  - Das optionale Modul 12 (Medienrecht) hat einen gestrichelten Rahmen.
+- Den Fortschritt aktualisierst du über `status` in der Liste `CourseSchedule` in `HomepageFeatures/index.tsx`.
+- Die Icons sind eigene Linien-SVGs in `static/img/features/`. Farbige Logos (z. B. Python) werden über eine kleine Hilfsfunktion `imgIcon()` als `<img>` geladen, weil Docusaurus SVGs inline einbettet und optimiert und dabei die Verlaufs-IDs mehrerer farbiger SVGs durcheinanderbringen kann.
+
+### 5. Sidebar-Navigation
+
+- Dünne türkise Pfeile für das Auf- und Zuklappen, hervorgehobene aktive Seite und Hover-Zustand.
+- Icons für Kategorien und Seiten. Sie werden per CSS als Maske gezeichnet und übernehmen so die Textfarbe:
+
+  ```yaml title="_category_.yaml"
+  className: sidebar-icon sidebar-icon--git
+  ```
+
+  ```md title="Front Matter einer Doku-Seite"
+  ---
+  sidebar_class_name: sidebar-icon sidebar-icon--dino
+  ---
+  ```
+
+  Jede Klasse `sidebar-icon--<name>` ist in `custom.css` mit dem Icon als SVG-Data-URI definiert.
+
+### 6. Logo und Favicon
+
+- Logo **„Shield Prompt“**: ein Schild mit einem Terminal-Prompt `>_`, für Sicherheit plus Kommandozeile.
+- `static/img/logo.svg` (Light Mode) und `static/img/logo-dark.svg` (Dark Mode); Docusaurus wechselt sie über `srcDark` in der Navbar-Konfiguration.
+- Favicon-Set in `static/img/favicon/`: eine gefüllte Version des Schilds, damit es auch mit 16 px lesbar bleibt.
+
+### 7. Dark Mode
+
+- Der Dark Mode ist Standard, unabhängig von der Einstellung des Betriebssystems:
+
+  ```ts title="docusaurus.config.ts"
+  colorMode: {
+    defaultMode: 'dark',
+    respectPrefersColorScheme: false,
+  },
+  ```
+
+- Der Umschalter zeigt den Modus, **zu dem** gewechselt wird (Sonne im Dark Mode, Mond im Light Mode), umgesetzt mit einer kleinen CSS-Anpassung.
+
+### 8. Deutsche Übersetzung (i18n)
+
+- `de` als zweite Sprache ergänzt, mit Sprachumschalter (`localeDropdown`) in der Navigationsleiste.
+- Die Übersetzungen liegen in `i18n/de/`:
+  - `code.json`: Texte der Startseite (alle Texte in den React-Komponenten nutzen `translate()` / `<Translate>`)
+  - `docusaurus-theme-classic/navbar.json`, `footer.json`: Navigationsleiste und Footer
+  - `docusaurus-plugin-content-docs/current.json`: Beschriftungen der Sidebar
+  - `docusaurus-plugin-content-docs/current/…`: übersetzte Doku (Wissensdatenbank und Projekte)
+  - `docusaurus-plugin-content-blog/`, `docusaurus-plugin-content-pages/`: Blogbeitrag und Seiten
+- Seiten ohne deutsche Datei fallen auf die englische Version zurück (z. B. die Docusaurus-Anleitungen).
+- `npm run build` baut beide Sprachen; Deutsch liegt unter `/docusaurus/de/`.
+
+### Erkenntnisse
+
+- **„Page Not Found“ unter `/de/` in der Entwicklung** ist normal: `npm start` liefert nur eine Sprache aus. Stattdessen `npm run start:de` oder `npm run build && npm run serve` nutzen.
+- **Infimas `.col` hat `width: 100%`.** Beim Umbau der Footer-Spalten `width` zurücksetzen, sonst stehen sie nicht nebeneinander.
+- **Übersetzte Doku-Seiten haben ihr eigenes Front Matter.** Einstellungen wie `sidebar_class_name` müssen auch in der deutschen Kopie stehen.
+- **Ein Hintergrund mit `background-attachment: fixed` auf `body` ist unzuverlässig** (vor allem mobil); ein fixiertes Pseudo-Element hinter der Seite funktioniert überall.
+- **`translate()` braucht feste Zeichenketten**, damit `npm run write-translations` sie extrahieren kann.
+
 ## Weiterführende Links
+
+- [Docusaurus-Dokumentation](https://docusaurus.io/docs)
+- [Docusaurus-i18n-Tutorial](https://docusaurus.io/docs/i18n/tutorial)
+- [Styling und Layout in Docusaurus](https://docusaurus.io/docs/styling-layout)
+- [Sidebar-Elemente und `className`](https://docusaurus.io/docs/sidebar/items)
+- [Infima, das CSS-Framework hinter Docusaurus](https://infima.dev/)
+- [Starter-Vorlage der Developer Akademie](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template)

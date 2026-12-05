@@ -18,21 +18,24 @@ const imgIcon = (src: string): Icon =>
 const Icons = {
   welcome: require('@site/static/img/features/welcome.svg').default,
   motivation: require('@site/static/img/features/motivation.svg').default,
-  python: imgIcon('/img/features/python.svg'),
+  py: require('@site/static/img/features/py.svg').default,
   cloud: require('@site/static/img/features/cloud.svg').default,
   devsecops: require('@site/static/img/features/devsecops.svg').default,
-  linux: require('@site/static/img/features/tux.svg').default,
+  linux: require('@site/static/img/features/linux.svg').default,
   pentest: require('@site/static/img/features/pentest.svg').default,
   juice: require('@site/static/img/features/juice.svg').default,
   xss: require('@site/static/img/features/xss.svg').default,
   password: require('@site/static/img/features/password.svg').default,
   portfolio: require('@site/static/img/features/portfolio.svg').default,
   law: require('@site/static/img/features/law.svg').default,
-  git: require('@site/static/img/features/git.svg').default,
-  container: require('@site/static/img/features/container.svg').default,
-  devops: require('@site/static/img/features/devops.svg').default,
-  server: require('@site/static/img/features/server.svg').default,
-  security: require('@site/static/img/features/security.svg').default,
+  // Img Icons
+  tux: imgIcon('/img/docs/tux.svg'),
+  git: imgIcon('/img/docs/git.svg'),
+  docker: imgIcon('/img/docs/docker.svg'),
+  devops: imgIcon('/img/docs/devops.svg'),
+  server: imgIcon('/img/docs/server.svg'),
+  python: imgIcon('/img/docs/python.svg'),
+  docusaurus: imgIcon('/img/docs/docusaurus.svg'),
 } satisfies Record<string, Icon>;
 
 type CourseModule = {
@@ -46,8 +49,8 @@ type CourseModule = {
 
 const getCourseSchedule = (): CourseModule[] => [
   {num: 1, title: translate({id: 'course.m01.title', message: 'Welcome'}), duration: translate({id: 'course.duration.1day', message: '1 day'}), Svg: Icons.welcome, status: 'done'},
-  {num: 2, title: translate({id: 'course.m02.title', message: 'Practical Motivation'}), duration: translate({id: 'course.duration.5days', message: '5 days'}), Svg: Icons.motivation, status: 'done'},
-  {num: 3, title: translate({id: 'course.m03.title', message: 'Python Fundamentals'}), duration: translate({id: 'course.duration.2weeks', message: '2 weeks'}), Svg: Icons.python, status: 'in progress'},
+  {num: 2, title: translate({id: 'course.m02.title', message: 'Practical Motivation'}), duration: translate({id: 'course.duration.5days', message: '5 days'}), Svg: Icons.motivation, status: 'in progress'},
+  {num: 3, title: translate({id: 'course.m03.title', message: 'Python Fundamentals'}), duration: translate({id: 'course.duration.2weeks', message: '2 weeks'}), Svg: Icons.py, status: 'planned'},
   {num: 4, title: translate({id: 'course.m04.title', message: 'Cloud'}), duration: translate({id: 'course.duration.3weeks', message: '3 weeks'}), Svg: Icons.cloud, status: 'planned'},
   {num: 5, title: translate({id: 'course.m05.title', message: 'DevSecOps'}), duration: translate({id: 'course.duration.1.5weeks', message: '1.5 weeks'}), Svg: Icons.devsecops, status: 'planned'},
   {num: 6, title: translate({id: 'course.m06.title', message: 'Linux'}), duration: translate({id: 'course.duration.1.5weeks', message: '1.5 weeks'}), Svg: Icons.linux, status: 'planned'},
@@ -72,7 +75,7 @@ const getFeatureList = (): FeatureItem[] => [
   {
     label: 'notes/linux',
     title: translate({id: 'notes.linux.title', message: 'Linux & Server Administration'}),
-    Svg: Icons.linux,
+    Svg: Icons.tux,
     status: 'in progress',
     to: '/docs/knowledge-base/linux/overview',
     description: translate({id: 'notes.linux.description', message: 'The command line, users and permissions, services and logs: the foundation every hardened system is built on.'}),
@@ -88,7 +91,7 @@ const getFeatureList = (): FeatureItem[] => [
   {
     label: 'notes/containers',
     title: translate({id: 'notes.containers.title', message: 'Containers & Docker'}),
-    Svg: Icons.container,
+    Svg: Icons.docker,
     status: 'in progress',
     to: '/docs/knowledge-base/Container/overview',
     description: translate({id: 'notes.containers.description', message: 'Building images, running containers and understanding how they are isolated, before learning how to lock them down.'}),
@@ -101,6 +104,22 @@ const getFeatureList = (): FeatureItem[] => [
     to: '/docs/knowledge-base/DevOps/overview',
     description: translate({id: 'notes.devops.description', message: 'DevOps culture and automated pipelines with GitHub Actions, the place where security checks will run later.'}),
   },
+    {
+    label: 'notes/python',
+    title: translate({id: 'notes.python.title', message: 'Python'}),
+    Svg: Icons.python,
+    status: 'planned',
+    to: '',
+    description: translate({id: 'notes.python.description', message: '...'}),
+  },
+  {
+    label: 'project/docusaurus-blog',
+    title: translate({id: 'notes.docusaurus.title', message: 'Project: Docusaurus Blog'}),
+    Svg: Icons.docusaurus,
+    status: 'done',
+    to: '/docs/projects/docusaurus-blog',
+    description: translate({id: 'notes.docusaurus.description', message: '...'}),
+  },
   {
     label: 'project/v-server',
     title: translate({id: 'notes.vserver.title', message: 'Project: V-Server Setup'}),
@@ -108,13 +127,6 @@ const getFeatureList = (): FeatureItem[] => [
     status: 'in progress',
     to: '/docs/projects/vserver-setup',
     description: translate({id: 'notes.vserver.description', message: 'My first cloud server from the Developer Akademie course: access, configuration and a first hardening pass.'}),
-  },
-  {
-    label: 'next/security',
-    title: translate({id: 'notes.security.title', message: 'Security in the Pipeline'}),
-    Svg: Icons.security,
-    status: 'planned',
-    description: translate({id: 'notes.security.description', message: 'The "Sec" in DevSecOps: Security management, dependency and image scanning, and static analysis in CI.'}),
   },
 ];
 

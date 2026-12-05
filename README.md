@@ -1,30 +1,31 @@
-# My Developer Blog
+# Gorden's DSO Learning Journal / Blog
 
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
+Live site: https://gordter.github.io/docusaurus/
+
 ## Repository Description
 
-This repository hosts a developer blog built with Docusaurus. It includes tools and scripts for creating, managing, and deploying static web content. The software supports rapid local development, customizable theming, and seamless deployment to platforms like GitHub Pages or NGINX.
+This repository hosts my DevSecOps learning journal and portfolio, built with Docusaurus. It documents my progress through the Developer Akademie DevSecOps course: a knowledge base, project reports, a blog and a course roadmap on the homepage. The site is available in English and German and is extended from the [developer-akademie-starter](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template) template.
 
 ## Table of Contents
 
-- [My Developer Blog](#my-developer-blog)
+- [Gorden's DSO Learning Journal / Blog](#gordens-dso-learning-journal--blog)
   - [Repository Description](#repository-description)
   - [Table of Contents](#table-of-contents)
   - [Quickstart](#quickstart)
     - [Prerequisites](#prerequisites)
+  - [Configuration](#configuration)
   - [Repository Structure](#repository-structure)
   - [Deployment](#deployment)
     - [Deploy to Github Pages](#deploy-to-github-pages)
     - [Automation](#automation)
-    - [Deploying using NGINX](#deploying-using-nginx)
 
 ## Quickstart
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v24 or later recommended)
-- [Docker](https://www.docker.com/products/docker-desktop) (only required if [deploying using NGINX](#deploying-using-nginx))
 
 1. Installation
 
@@ -32,51 +33,77 @@ This repository hosts a developer blog built with Docusaurus. It includes tools 
    $ npm install
    ```
 
-2. Local Development
+2. Configuration
 
    ```
-   $ npm start
+   $ cp example.env .env
    ```
 
-   This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+   See [Configuration](#configuration) for the available variables.
 
-3. Build
+3. Local Development
+
+   ```
+   $ npm start          # English
+   $ npm run start:de   # German
+   ```
+
+   This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server. The development server serves one language at a time.
+
+4. Build
 
    ```
    $ npm run build
+   $ npm run serve      # optional: preview the build, incl. the language switcher
    ```
 
-   This command generates static content into the `build` directory and can be served using any static contents hosting service.
+   This command generates static content for all languages into the `build` directory and can be served using any static contents hosting service.
 
-4. Deployment
+## Configuration
 
-   In order to deploy onto Github Pages, ensure that your `docusaurus.config.ts` conforms with the [documentation guidelines](https://docusaurus.io/docs/deployment#deploying-to-github-pages). After that is ensured run the following command to deploy:
+The site reads its settings from environment variables (`.env`). `example.env` contains the values for this repository; it holds no secrets. Never commit your `.env` file.
 
-   ```
-   $ USE_SSH=true npm run deploy
-   ```
-
-For detailed information about deploying this Docusaurus project, refer to the [Deployment](#deployment) section below.
+| Variable | Description |
+|---|---|
+| `DEPLOYMENT_URL` | Production URL of the site, e.g. `https://gordter.github.io` |
+| `BASE_URL` | Path the site is served under, e.g. `/docusaurus/` |
+| `DEPLOYMENT_BRANCH` | Branch used by `npm run deploy` |
+| `GITHUB_ORG` | GitHub user or organization that owns the repository |
+| `GITHUB_PROJECT` | Name of the GitHub repository |
+| `GIT_REPOSITORY_URL` | Repository URL, used for the GitHub links and the "edit this page" links |
+| `BLOG_ENABLED` | `true` shows the blog in the navbar and footer |
 
 ## Repository Structure
 
 The repository is organized as follows:
 
-- `blog/`: Contains markdown files for blog posts. Blog-related metadata is automatically picked up by the Docusaurus configuration.
-- `docs/`: Contains markdown files for documentation. These files are referenced in `sidebars.ts` to define the sidebar structure.
-- `src/`: Contains custom React components, CSS, and JavaScript for additional functionality or theming.
-- `static/`: Stores static assets (e.g., images, icons) served directly without processing.
+- `blog/`: Contains markdown files for blog posts, plus `authors.yml` and `tags.yml`. Blog-related metadata is automatically picked up by the Docusaurus configuration.
+- `docs/`: Contains markdown files for documentation (knowledge base, projects, guides). The sidebar is generated from this folder structure; `_category_.yaml` files set labels, order and sidebar icons.
+- `i18n/de/`: German translations: UI texts (`code.json`), navbar and footer, sidebar labels, and translated docs and blog posts. Pages without a German file fall back to English.
+- `src/`: Contains custom React components (`components/HomepageFeatures`, `components/GithubLinkAdmonition`), the homepage (`pages/index.tsx`) and the global styles (`css/custom.css`).
+- `static/`: Stores static assets served directly without processing:
+  - `img/logo.svg`, `img/logo-dark.svg`: site logo for light and dark mode
+  - `img/favicon/`: favicons and web manifest
+  - `img/features/`: icons of the homepage cards
+  - `img/sidebar/`: icons of the docs sidebar
+  - `img/gordter.png`: author avatar
+- `.github/`: GitHub Actions workflows (build and deploy to GitHub Pages, pull request checks) and the Dependabot configuration.
+- `Dockerfile`, `.dockerignore`: build the site and serve it with NGINX in a container (see the guide in `docs/guides/`).
+- `example.env`: template for the environment variables (see [Configuration](#configuration)).
 - `sidebars.ts`: Configures the structure of sidebars in the documentation section.
 - `docusaurus.config.ts`: Main configuration file for customizing and managing Docusaurus behavior.
-- `build/`: Generated after running the `npm run build` command. Contains the static website files ready for deployment.
+- `package.json`, `package-lock.json`: dependencies and npm scripts.
+- `tsconfig.json`, `babel.config.js`: TypeScript and Babel configuration.
+- `LICENSE`: license of the project.
+- `build/`: Generated after running the `npm run build` command (not committed). Contains the static website files ready for deployment.
 
 New content can be added as follows:
 
 - Add new documentation files to the `docs/` folder.
 - Add new blog posts to the `blog/` folder. No additional configuration is required.
+- Add German translations of a page at the same path under `i18n/de/`.
 
 ## Deployment
-
 ### Deploy to Github Pages
 
 To deploy using SSH:
@@ -96,7 +123,3 @@ If you are using GitHub pages for hosting, this command is a convenient way to b
 ### Automation
 
 The website is automatically deployed to GitHub Pages using a preconfigured GitHub Actions workflow. Whenever a commit is pushed to the `gh-pages` branch, the workflow automatically builds and deploys the updated website.
-
-### Deploying using NGINX
-
-To deploy the site using NGINX and Docker, follow this [guide](./docs/guides/deploy-docusaurus-with-docker-and-nginx.md)
