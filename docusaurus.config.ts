@@ -5,7 +5,7 @@ import {config as dotenvconfig}  from "dotenv";
 
 dotenvconfig();
 
-const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
+const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true') ?? true;
 const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
 
 // Code block themes: keep the github / dracula token colors,
