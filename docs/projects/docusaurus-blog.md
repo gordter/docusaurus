@@ -22,6 +22,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
     - [6. Logo and favicon](#6-logo-and-favicon)
     - [7. Dark mode](#7-dark-mode)
     - [8. German translation (i18n)](#8-german-translation-i18n)
+    - [9. Site-wide extras](#9-site-wide-extras)
     - [Lessons learned](#lessons-learned)
   - [Further References](#further-references)
 
@@ -124,30 +125,45 @@ These are the steps I followed to turn the template into my own site.
 
 ### 3. Look and feel
 
-All global styles live in `src/css/custom.css`.
+The global styles are split into small modules. `src/css/custom.css` only imports them, in this order:
+
+| Folder | Files | Content |
+|---|---|---|
+| `base/` | `fonts.css`, `tokens.css`, `global.css` | self-hosted fonts, colors and Infima variables (light + dark), page background, headings, buttons |
+| `layout/` | `navbar.css`, `sidebar.css`, `sidebar-icons.css`, `footer.css` | glass navbar, mobile menu, language dropdown, theme toggle, docs sidebar and its icons, footer |
+| `content/` | `code.css`, `tables.css`, `cards.css`, `blog-avatar.css` | code blocks, tables, cards, the blog author avatar |
+| `components/` | `scroll-progress.css`, `back-to-top.css` | the pieces rendered in `src/theme/Root.tsx` |
 
 | Area | What changed |
 |---|---|
 | Colors | Primary teal `#00d4d5` with violet `#7b5cff` as second accent; near-black background `#070b12` in dark mode |
-| Fonts | Inter (text), Space Grotesk (headings), JetBrains Mono (code, navbar, labels), loaded from Google Fonts |
+| Fonts | Inter (text), Space Grotesk (headings), JetBrains Mono (code, navbar, labels), **self-hosted** in `src/fonts/` as variable fonts (one file covers every weight, split into "latin" and "latin-ext"); no requests to Google |
 | Background | Grid pattern with soft teal/violet glows on a fixed layer (`body::before`), so it always fills the window |
-| Navbar | Translucent "glass" bar with blur and a teal bottom border |
+| Navbar | Translucent "glass" bar; the blur sits on a layer behind the bar (`.navbar::before`) |
+| Mobile navbar | Docs and Blog stay in the bar next to the logo; language switcher, GitHub and theme toggle are in the mobile menu, which has the page's dark background |
+| Language dropdown | Surface color, teal border, monospace items, highlighted current language |
 | Buttons | Monospace labels, glow on hover |
 | Code blocks | Own Prism themes in `docusaurus.config.ts`: GitHub/Dracula token colors on matching backgrounds (`#eef4f7` / `#0b111b`), styled title bars, red highlight for the `This will error` magic comment |
 | Tables | Dark header row with teal monospace headings, subtle stripes, rounded corners |
-| Footer | Darker gradient, symmetric gradient line on top, link columns side by side, copyright row below a divider, smaller font |
+| Footer | Darker gradient, grey gradient line on top, link columns side by side, copyright row below a divider with "powered by Docusaurus." on its own line, smaller font |
+| Blog avatar | Spinning teal-to-violet gradient ring with a soft glow around the author photo (based on a [CodePen by nenadkaevik](https://codepen.io/nenadkaevik/pen/rPxNWE)) |
+| Mobile browser UI | `theme-color` meta tag, so the browser bars match the dark background |
 
 ### 4. Homepage
 
 - **Hero** (`src/pages/index.tsx`, `index.module.css`): dark gradient with a fading grid and scanlines; the title is split into a small `~/GORDEN'S` label and a large gradient headline; the tagline looks like a terminal line (`> …_` with a blinking cursor); neon outline button "To my Projects".
-- **Notes & projects** (`src/components/HomepageFeatures`): cards for Linux, Git, Containers, DevOps, the V-Server project and "Security in the Pipeline", each with an icon, a status badge and a link to the notes.
+- **Notes | Projects** (`src/components/HomepageFeatures`): two groups side by side. All cards have an icon, a status badge and a link to the notes.
+  - **Notes** (Linux, Git, Containers, DevOps, Python) take two thirds of the width and show 2 × 2 cards; the rest slides in with arrow buttons.
+  - **Projects** (Docusaurus Blog, V-Server) take one third and show both cards.
+  - Planned cards are greyed out and sorted to the end.
+  - Tablet: the groups stack; phone: one card at a time, to swipe.
 - **Roadmap**: the 12 modules of the 5-month course as cards with duration and status, plus a progress bar that counts the finished required modules.
-  - *done*: normal card with a green ✓ badge
-  - *in progress*: teal border, filled icon tile, pulsing badge
+  - *done*: normal card with a green check badge (an SVG drawn as a CSS mask)
+  - *in progress*: teal border, filled icon tile, pulsing badge (a soft tint in light mode)
   - *planned*: greyed out
-  - The optional module 12 (Media Law) has a dashed border.
+  - The optional module 12 (Media Law) has a dashed border and a badge "optional · exam voluntary".
 - To update the progress, change `status` in the `CourseSchedule` list in `HomepageFeatures/index.tsx`.
-- Icons are own line SVGs in `static/img/features/`. Coloured logos (e.g. Python) are loaded as `<img>` through a small `imgIcon()` helper, because Docusaurus inlines and optimizes SVGs, which can mix up the gradient IDs of several coloured SVGs.
+- Icons are own line SVGs in `static/img/features/`. Coloured logos (e.g. Python, Tux) are in `static/img/docs/` and loaded as `<img>` through a small `imgIcon()` helper, because Docusaurus inlines and optimizes SVGs, which can mix up the gradient IDs of several coloured SVGs.
 
 ### 5. Sidebar navigation
 
@@ -164,7 +180,7 @@ All global styles live in `src/css/custom.css`.
   ---
   ```
 
-  Each `sidebar-icon--<name>` class is defined in `custom.css` with the icon as an SVG data URI.
+  Each `sidebar-icon--<name>` class is defined in `src/css/layout/sidebar-icons.css` with the icon as an SVG data URI.
 
 ### 6. Logo and favicon
 
@@ -197,6 +213,13 @@ All global styles live in `src/css/custom.css`.
 - Docs without a German file fall back to the English version (e.g. the Docusaurus guides).
 - `npm run build` builds both languages; German is served under `/docusaurus/de/`.
 
+### 9. Site-wide extras
+
+`src/theme/Root.tsx` wraps every page and adds:
+
+- **Scroll progress bar**: a 3 px teal-to-violet bar at the top of the window. Browsers with scroll-driven animations draw it in pure CSS (`animation-timeline: scroll()`); for the others, a small script sets the same transform. The script also updates `aria-valuenow`, so screen readers get the progress value.
+- **Back-to-top button**: fixed at the bottom right, fades in after scrolling about 400 px, scrolls smoothly (instantly with reduced motion). It replaces Docusaurus' own button on docs pages, so there is never more than one.
+
 ### Lessons learned
 
 - **"Page Not Found" on `/de/` in development** is expected: `npm start` serves only one locale. Use `npm run start:de`, or `npm run build && npm run serve`.
@@ -204,6 +227,11 @@ All global styles live in `src/css/custom.css`.
 - **Translated docs have their own front matter.** Settings like `sidebar_class_name` must be added to the German copy too.
 - **A `background-attachment: fixed` background on `body` is unreliable** (especially on mobile); a fixed pseudo-element behind the page works everywhere.
 - **`translate()` needs literal strings** so that `npm run write-translations` can extract them.
+- **A `backdrop-filter` on the navbar cuts off the mobile menu.** It makes the navbar the frame for fixed elements, so the menu panel inside it is clipped to the navbar's height. Put the blur on a pseudo-element behind the bar instead.
+- **A deleted swizzled component stays active until the dev server restarts.** Docusaurus resolves `@theme/…` components at start-up; run `npm run clear` and start again.
+- **Scroll containers clip box shadows.** A slider with `overflow-x: auto` needs padding around its cards (and a negative margin to keep the alignment), at least as large as the hover shadow.
+- **Remote `@import` rules in CSS are fragile.** After other rules they are ignored; self-hosting the fonts removes the problem and the dependency on Google.
+- **Animate the gradient, not the element.** Rotating a masked circle redraws its edges every frame and makes them grainy; animating the gradient angle through `@property` keeps the edges still.
 
 ## Further References
 

@@ -31,5 +31,8 @@
   },
   "sidebar.tutorialSidebar.category.Docusaurus - Extras": {
     "message": "Docusaurus – Extras"
+  },
+  "sidebar.tutorialSidebar.category.Security": {
+    "message": "Sicherheit"
   }
 }

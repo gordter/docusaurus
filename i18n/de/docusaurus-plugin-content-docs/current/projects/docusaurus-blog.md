@@ -23,6 +23,7 @@ und einer deutschen Übersetzung.
     - [6. Logo und Favicon](#6-logo-und-favicon)
     - [7. Dark Mode](#7-dark-mode)
     - [8. Deutsche Übersetzung (i18n)](#8-deutsche-übersetzung-i18n)
+    - [9. Seitenweite Extras](#9-seitenweite-extras)
     - [Erkenntnisse](#erkenntnisse)
   - [Weiterführende Links](#weiterführende-links)
 
@@ -125,30 +126,45 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 
 ### 3. Look and Feel
 
-Alle globalen Styles liegen in `src/css/custom.css`.
+Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` importiert sie nur, in dieser Reihenfolge:
+
+| Ordner | Dateien | Inhalt |
+|---|---|---|
+| `base/` | `fonts.css`, `tokens.css`, `global.css` | selbst gehostete Schriften, Farben und Infima-Variablen (hell + dunkel), Seitenhintergrund, Überschriften, Buttons |
+| `layout/` | `navbar.css`, `sidebar.css`, `sidebar-icons.css`, `footer.css` | Glas-Navigationsleiste, mobiles Menü, Sprachauswahl, Theme-Umschalter, Doku-Sidebar und ihre Icons, Footer |
+| `content/` | `code.css`, `tables.css`, `cards.css`, `blog-avatar.css` | Codeblöcke, Tabellen, Karten, Autoren-Avatar im Blog |
+| `components/` | `scroll-progress.css`, `back-to-top.css` | die Elemente aus `src/theme/Root.tsx` |
 
 | Bereich | Was sich geändert hat |
 |---|---|
 | Farben | Primärfarbe Türkis `#00d4d5`, Violett `#7b5cff` als zweiter Akzent; fast schwarzer Hintergrund `#070b12` im Dark Mode |
-| Schriften | Inter (Fließtext), Space Grotesk (Überschriften), JetBrains Mono (Code, Navigation, Labels), geladen über Google Fonts |
+| Schriften | Inter (Fließtext), Space Grotesk (Überschriften), JetBrains Mono (Code, Navigation, Labels), **selbst gehostet** in `src/fonts/` als variable Schriften (eine Datei für alle Stärken, aufgeteilt in „latin“ und „latin-ext“); keine Anfragen an Google |
 | Hintergrund | Rastermuster mit weichem Türkis-/Violett-Schimmer auf einer fixierten Ebene (`body::before`), damit es immer das ganze Fenster füllt |
-| Navigationsleiste | Halbtransparente „Glas“-Leiste mit Weichzeichner und türkiser Unterkante |
+| Navigationsleiste | Halbtransparente „Glas“-Leiste; der Weichzeichner liegt auf einer Ebene hinter der Leiste (`.navbar::before`) |
+| Navigationsleiste mobil | Doku und Blog bleiben neben dem Logo; Sprachauswahl, GitHub und Theme-Umschalter liegen im mobilen Menü, das den dunklen Seitenhintergrund hat |
+| Sprachauswahl | Flächenfarbe, türkiser Rahmen, Monospace-Einträge, hervorgehobene aktuelle Sprache |
 | Buttons | Monospace-Beschriftung, Leuchten beim Hover |
 | Codeblöcke | Eigene Prism-Themes in `docusaurus.config.ts`: Token-Farben von GitHub/Dracula auf passenden Hintergründen (`#eef4f7` / `#0b111b`), gestaltete Titelleisten, rote Markierung für den Magic Comment `This will error` |
 | Tabellen | Dunkle Kopfzeile mit türkisen Monospace-Überschriften, dezente Streifen, abgerundete Ecken |
-| Footer | Dunklerer Verlauf, symmetrische Verlaufslinie oben, Linkspalten nebeneinander, Copyright-Zeile unter einer Trennlinie, kleinere Schrift |
+| Footer | Dunklerer Verlauf, graue Verlaufslinie oben, Linkspalten nebeneinander, Copyright-Zeile unter einer Trennlinie mit „erstellt mit Docusaurus.“ in eigener Zeile, kleinere Schrift |
+| Blog-Avatar | Rotierender Ring mit Türkis-Violett-Verlauf und weichem Leuchten um das Autorenfoto (nach einem [CodePen von nenadkaevik](https://codepen.io/nenadkaevik/pen/rPxNWE)) |
+| Mobile Browserleisten | Meta-Tag `theme-color`, damit die Leisten des Browsers zum dunklen Hintergrund passen |
 
 ### 4. Startseite
 
 - **Hero** (`src/pages/index.tsx`, `index.module.css`): dunkler Verlauf mit auslaufendem Raster und Scanlines; der Titel ist geteilt in ein kleines Label `~/GORDENS` und eine große Überschrift mit Farbverlauf; der Slogan sieht aus wie eine Terminalzeile (`> …_` mit blinkendem Cursor); Neon-Button „Zu meinen Projekten“.
-- **Notizen & Projekte** (`src/components/HomepageFeatures`): Karten für Linux, Git, Container, DevOps, das V-Server-Projekt und „Sicherheit in der Pipeline“, jeweils mit Icon, Status-Badge und Link zu den Notizen.
+- **Notizen | Projekte** (`src/components/HomepageFeatures`): zwei Gruppen nebeneinander. Alle Karten haben ein Icon, ein Status-Badge und einen Link zu den Notizen.
+  - **Notizen** (Linux, Git, Container, DevOps, Python) nehmen zwei Drittel der Breite ein und zeigen 2 × 2 Karten; der Rest gleitet über Pfeil-Buttons herein.
+  - **Projekte** (Docusaurus-Blog, V-Server) nehmen ein Drittel ein und zeigen beide Karten.
+  - Geplante Karten sind ausgegraut und stehen am Ende.
+  - Tablet: Die Gruppen stehen untereinander; Smartphone: eine Karte nach der anderen, zum Wischen.
 - **Roadmap**: die 12 Module des 5-monatigen Kurses als Karten mit Dauer und Status, dazu ein Fortschrittsbalken, der die abgeschlossenen Pflichtmodule zählt.
-  - *erledigt*: normale Karte mit grünem ✓-Badge
-  - *in Arbeit*: türkiser Rahmen, gefülltes Icon, pulsierendes Badge
+  - *erledigt*: normale Karte mit grünem Häkchen-Badge (ein SVG, per CSS-Maske gezeichnet)
+  - *in Arbeit*: türkiser Rahmen, gefülltes Icon, pulsierendes Badge (im Light Mode eine dezente Tönung)
   - *geplant*: ausgegraut
-  - Das optionale Modul 12 (Medienrecht) hat einen gestrichelten Rahmen.
+  - Das optionale Modul 12 (Medienrecht) hat einen gestrichelten Rahmen und ein Badge „optional · Prüfung freiwillig“.
 - Den Fortschritt aktualisierst du über `status` in der Liste `CourseSchedule` in `HomepageFeatures/index.tsx`.
-- Die Icons sind eigene Linien-SVGs in `static/img/features/`. Farbige Logos (z. B. Python) werden über eine kleine Hilfsfunktion `imgIcon()` als `<img>` geladen, weil Docusaurus SVGs inline einbettet und optimiert und dabei die Verlaufs-IDs mehrerer farbiger SVGs durcheinanderbringen kann.
+- Die Icons sind eigene Linien-SVGs in `static/img/features/`. Farbige Logos (z. B. Python, Tux) liegen in `static/img/docs/` und werden über eine kleine Hilfsfunktion `imgIcon()` als `<img>` geladen, weil Docusaurus SVGs inline einbettet und optimiert und dabei die Verlaufs-IDs mehrerer farbiger SVGs durcheinanderbringen kann.
 
 ### 5. Sidebar-Navigation
 
@@ -165,7 +181,7 @@ Alle globalen Styles liegen in `src/css/custom.css`.
   ---
   ```
 
-  Jede Klasse `sidebar-icon--<name>` ist in `custom.css` mit dem Icon als SVG-Data-URI definiert.
+  Jede Klasse `sidebar-icon--<name>` ist in `src/css/layout/sidebar-icons.css` mit dem Icon als SVG-Data-URI definiert.
 
 ### 6. Logo und Favicon
 
@@ -198,6 +214,13 @@ Alle globalen Styles liegen in `src/css/custom.css`.
 - Seiten ohne deutsche Datei fallen auf die englische Version zurück (z. B. die Docusaurus-Anleitungen).
 - `npm run build` baut beide Sprachen; Deutsch liegt unter `/docusaurus/de/`.
 
+### 9. Seitenweite Extras
+
+`src/theme/Root.tsx` umschließt jede Seite und ergänzt:
+
+- **Scroll-Fortschrittsbalken**: ein 3 px hoher Balken mit Türkis-Violett-Verlauf am oberen Fensterrand. Browser mit scroll-gesteuerten Animationen zeichnen ihn rein mit CSS (`animation-timeline: scroll()`); für die anderen setzt ein kleines Skript dieselbe Transformation. Das Skript aktualisiert auch `aria-valuenow`, damit Screenreader den Fortschritt kennen.
+- **Nach-oben-Button**: fixiert unten rechts, blendet sich nach etwa 400 px Scrollen ein und scrollt sanft (bei reduzierter Bewegung sofort). Er ersetzt den eigenen Button von Docusaurus auf den Doku-Seiten, damit es nie zwei gibt.
+
 ### Erkenntnisse
 
 - **„Page Not Found“ unter `/de/` in der Entwicklung** ist normal: `npm start` liefert nur eine Sprache aus. Stattdessen `npm run start:de` oder `npm run build && npm run serve` nutzen.
@@ -205,6 +228,11 @@ Alle globalen Styles liegen in `src/css/custom.css`.
 - **Übersetzte Doku-Seiten haben ihr eigenes Front Matter.** Einstellungen wie `sidebar_class_name` müssen auch in der deutschen Kopie stehen.
 - **Ein Hintergrund mit `background-attachment: fixed` auf `body` ist unzuverlässig** (vor allem mobil); ein fixiertes Pseudo-Element hinter der Seite funktioniert überall.
 - **`translate()` braucht feste Zeichenketten**, damit `npm run write-translations` sie extrahieren kann.
+- **Ein `backdrop-filter` auf der Navigationsleiste schneidet das mobile Menü ab.** Er macht die Leiste zum Bezugsrahmen für fixierte Elemente, das Menü darin wird auf die Höhe der Leiste beschnitten. Den Weichzeichner deshalb auf ein Pseudo-Element hinter die Leiste legen.
+- **Eine gelöschte geswizzelte Komponente bleibt bis zum Neustart des Entwicklungsservers aktiv.** Docusaurus löst `@theme/…`-Komponenten beim Start auf; `npm run clear` ausführen und neu starten.
+- **Scroll-Container schneiden Schatten ab.** Ein Slider mit `overflow-x: auto` braucht Innenabstand um die Karten (und einen negativen Außenabstand für die Ausrichtung), mindestens so groß wie der Hover-Schatten.
+- **Externe `@import`-Regeln in CSS sind fehleranfällig.** Nach anderen Regeln werden sie ignoriert; selbst gehostete Schriften lösen das Problem und die Abhängigkeit von Google.
+- **Den Verlauf animieren, nicht das Element.** Ein maskierter, rotierender Kreis wird in jedem Frame neu gezeichnet und bekommt pixelige Kanten; den Winkel des Verlaufs über `@property` zu animieren, lässt die Kanten ruhig.
 
 ## Weiterführende Links
 

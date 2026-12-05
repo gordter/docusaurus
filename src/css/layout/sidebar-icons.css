@@ -110,3 +110,16 @@
 .sidebar-icon--globe {
   --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2218%22/%3E%3Cpath d=%22M6 24h36%22/%3E%3Cpath d=%22M24 6c5 5 7 11 7 18s-2 13-7 18c-5-5-7-11-7-18s2-13 7-18z%22/%3E%3C/svg%3E");
 }
+
+/* Knowledge base: Security category, tech overview, roadmap */
+.sidebar-icon--shield {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z%22/%3E%3Cpath d=%22M17 23l5 5 9-10%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--grid {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%226%22 y=%226%22 width=%2215%22 height=%2215%22 rx=%223%22/%3E%3Crect x=%2227%22 y=%226%22 width=%2215%22 height=%2215%22 rx=%223%22/%3E%3Crect x=%226%22 y=%2227%22 width=%2215%22 height=%2215%22 rx=%223%22/%3E%3Crect x=%2227%22 y=%2227%22 width=%2215%22 height=%2215%22 rx=%223%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--map {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 11l12-5 14 5 12-5v31l-12 5-14-5-12 5z%22/%3E%3Cpath d=%22M17 6v31M31 11v31%22/%3E%3C/svg%3E");
+}
