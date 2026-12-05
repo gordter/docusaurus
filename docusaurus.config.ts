@@ -38,8 +38,6 @@ const config: Config = {
   organizationName: process.env.GITHUB_ORG,
   projectName: process.env.GITHUB_PROJECT,
 
-  deploymentBranch: process.env.DEPLOYMENT_BRANCH,
-
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {
