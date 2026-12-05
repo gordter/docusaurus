@@ -37,18 +37,18 @@ export const roadmap = [
       {label: "Feature branch based development", done: true},
       {label: "Release branch based development", done: true},
       {label: "Trunk-based development"},
-      {label: "Pull requests and code review"},
+      {label: "Pull requests and code review", done: true},
   ]},
   {label: "Scripting & Programming", children: [
       {label: "Python", course: true},
       {label: "Bash", course: true},
       {label: "Go (optional)"},
-      {label: "YAML & JSON"},
+      {label: "YAML & JSON", done: true},
   ]},
   {label: "Containers", children: [
       {label: "Docker", done: true},
-      {label: "Concepts of containers", notes: true},
-      {label: "Concepts of virtualisation"},
+      {label: "Concepts of containers", notes: true, done: true},
+      {label: "Concepts of virtualisation", done: true},
       {label: "Writing small, secure images (multi-stage builds, non-root)"},
   ]},
   {label: "Build Automation & CI/CD", children: [
@@ -65,8 +65,8 @@ export const roadmap = [
           {label: "Jenkins"},
       ]},
       {label: "Container image registry", children: [
-          {label: "Docker Hub"},
-          {label: "GitHub Container Registry"},
+          {label: "Docker Hub", done: true},
+          {label: "GitHub Container Registry", done: true},
           {label: "ECR / ACR / Artifact Registry"},
       ]},
       {label: "Binary artifact repository", children: [
